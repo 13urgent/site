@@ -697,6 +697,12 @@
       "is_ai_generated": true,
       "buffer_post_fingerprint": "3ef30059c227c39466caecacf06ab39a34b01ced76400fc91742a6506f413381",
       "updated_at": "2026-11-28T14:11:01.702413+00:00"
+    },
+    "daily2-20261202-s0-linkedin": {
+      "fingerprint": "904565550ef4cefad034709d12aed4cc77b849b9b055d9368874d4659afb85b2",
+      "status": "intent",
+      "created_at": "2026-11-29T14:13:35.612635+00:00",
+      "due_at": "2026-12-02T09:00:00Z"
     }
   },
   "daily2_edits": {
