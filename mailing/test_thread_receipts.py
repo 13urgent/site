@@ -1,7 +1,7 @@
 import hashlib,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-from datetime import timedelta
+from datetime import datetime,timedelta
 import test_incoming_quotes as fixtures
 mail=fixtures.mail
 NOW=fixtures.NOW
@@ -10,6 +10,11 @@ import thread_receipts as module
 
 
 class ThreadReceiptTests(unittest.TestCase):
+    def setUp(self):
+        clock=patch('commercial_hours.datetime',wraps=datetime)
+        clock.start().now.return_value=NOW
+        self.addCleanup(clock.stop)
+
     def test_latest_reply_is_selected_without_photo_keywords_and_old_mail_is_held(self):
         state=fixtures.IncomingTests().followup_state();target=hashlib.sha256(b'customer@example.net').hexdigest()
         old=mail('Colis prêt, hayon.',In_Reply_To='<original@example.net>')

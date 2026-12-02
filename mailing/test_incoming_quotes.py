@@ -24,6 +24,10 @@ def mail(body='Merci de nous faire votre offre de transport : 3 palettes Tandoor
 
 class IncomingTests(unittest.TestCase):
     def setUp(self):
+        # Tests use their fixed request clock, never the CI runner's wall clock.
+        clock = patch('commercial_hours.datetime', wraps=datetime)
+        clock.start().now.return_value = NOW
+        self.addCleanup(clock.stop)
         self.signature = patch.object(incoming, 'TARGET_SIGNATURE_HASH', hashlib.sha256(b'client').hexdigest())
         self.signature.start(); self.addCleanup(self.signature.stop)
 
