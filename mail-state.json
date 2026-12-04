@@ -555,7 +555,7 @@
       },
       "direction-relance-0d135350718a00149e3b36ee6f93f1b7a7f4a9ed6109a21a63376404cd4f8c00": {
         "fingerprint": "d60934b5eb49e17ba83ef878c18b4863af0e3773231474272947cb0f57ead3cf",
-        "status": "intent",
+        "status": "accepted_archive_pending",
         "message_date": "Fri, 04 Dec 2026 16:57:27 +0000",
         "created_at": "2026-12-04T16:57:28.848919+00:00"
       }
