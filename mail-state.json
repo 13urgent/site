@@ -682,8 +682,10 @@
         "recipient_fingerprint": "eeda10ca05d25f5d54b4e0a08cb6e3e7b08aef9b7358bf0d5cfb169dbf229214",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:39:45.127299+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "exp-20261126-haemmerlin": {
         "status": "accepted_and_archived",
