@@ -646,7 +646,7 @@
         "followup_due_at": "2026-12-03T17:39:30.606582+00:00",
         "followup_count": 1,
         "service_category": "urgent",
-        "followup_state": "intent",
+        "followup_state": "accepted_and_archived",
         "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "exp-20261126-manorga": {
