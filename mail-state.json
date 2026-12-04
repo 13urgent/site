@@ -797,8 +797,10 @@
         "recipient_fingerprint": "ce35d7d46e65a701c5ad41b8572dbc5a7bdbcfb8ec7b87edb66ea7db09553ed6",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:40:20.181069+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "me-20261126-davin": {
         "status": "accepted_and_archived",
