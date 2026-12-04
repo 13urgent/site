@@ -774,8 +774,10 @@
         "recipient_fingerprint": "72f3755e2b59d7c43a08eb981f2bd87d7f3cbf8dd7ae158bbfaba8a61e9aed48",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:40:13.231348+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "me-20261126-bleger": {
         "status": "accepted_and_archived",
