@@ -636,8 +636,10 @@
         "recipient_fingerprint": "ae6848264521bccc4c8d83a1c4388b4190845412c0984d7f476815648d62b537",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:39:30.606582+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "exp-20261126-manorga": {
         "status": "accepted_and_archived",
