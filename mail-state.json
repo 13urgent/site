@@ -728,8 +728,10 @@
         "recipient_fingerprint": "2a0218534d3cd45a2d25b068f6aebbec51c1c8433b964e49e51ff8c3898cd9b8",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:39:59.366600+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "me-20261126-sallaberry": {
         "status": "accepted_and_archived",
