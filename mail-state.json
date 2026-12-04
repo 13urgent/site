@@ -751,8 +751,10 @@
         "recipient_fingerprint": "78ce4cf143aacea19ba070946afb0d5aa2d9d7cf13d8dacf16e82fdf98a3bbaa",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:40:06.223573+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "me-20261126-evenisse": {
         "status": "accepted_and_archived",
