@@ -853,7 +853,7 @@
         "followup_due_at": "2026-12-03T17:40:34.086918+00:00",
         "followup_count": 1,
         "service_category": "mon_exploit",
-        "followup_state": "intent",
+        "followup_state": "accepted_and_archived",
         "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       }
     },
