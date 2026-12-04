@@ -705,8 +705,10 @@
         "recipient_fingerprint": "bb61e18853ff3830fc3ca38424954eb058b883d29ae3f22169011c11294cbca9",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:39:52.010781+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       },
       "exp-20261126-horizons": {
         "status": "accepted_and_archived",
