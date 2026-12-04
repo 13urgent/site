@@ -843,8 +843,10 @@
         "recipient_fingerprint": "589d000a4e829b7969c130ad2787785c112bdfedf8a24a7ca87f5154bf7bc0b2",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:40:34.086918+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-04T16:56:01.429996+00:00"
       }
     },
     "commercial-direction-v1": {
