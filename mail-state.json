@@ -563,7 +563,7 @@
       },
       "client-reply-20261207-c7a29f4b": {
         "fingerprint": "d10a7ff01baceb0b89dca7069444fb0dca664ab28fe36866882a2a589ce98e6c",
-        "status": "intent",
+        "status": "accepted_archive_pending",
         "message_date": "Mon, 07 Dec 2026 15:16:17 +0000",
         "created_at": "2026-12-07T15:16:19.504247+00:00"
       }
