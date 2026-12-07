@@ -560,6 +560,12 @@
         "created_at": "2026-12-04T16:57:28.848919+00:00",
         "archived_in_sent": true,
         "updated_at": "2026-12-04T16:57:32.913955+00:00"
+      },
+      "client-reply-20261207-c7a29f4b": {
+        "fingerprint": "d10a7ff01baceb0b89dca7069444fb0dca664ab28fe36866882a2a589ce98e6c",
+        "status": "intent",
+        "message_date": "Mon, 07 Dec 2026 15:16:17 +0000",
+        "created_at": "2026-12-07T15:16:19.504247+00:00"
       }
     },
     "acquisition-20261110-nouveaux-expediteurs-v1": {
