@@ -19,7 +19,7 @@ def disable():
 
 def payload(status):
  first=status.get('first_login');stage='login'if first else'activation'
- body=('Bonjour Haekel,\n\n'+('Farouk a activé son accès gérant F27 PROLOC et s’est connecté à l’application.\nPremière connexion enregistrée : '+first if first else'Farouk a activé son accès gérant F27 PROLOC et choisi son mot de passe. Sa première connexion n’est pas encore enregistrée par le suivi.')+'\n\nLa validation des conditions de location dans les paramètres est '+('déclarée effectuée.'if status.get('conditions_reviewed')else'encore à effectuer.')+' Cette alerte ne confirme pas à elle seule l’installation de l’application sur son téléphone ni le paramétrage complet des assurances.\n\nApplication : https://f27-proloc.13urgent.fr\n\nSuivi F27 PROLOC')
+ body=('Bonjour Haekel,\n\n'+('Farouk a activé son accès gérant F27 PROLOC et s’est connecté à l’application.\nPremière connexion enregistrée : '+first if first else'Farouk a activé son accès gérant F27 PROLOC et choisi son mot de passe. Sa première connexion n’est pas encore enregistrée par le suivi.')+'\n\nLe paramétrage des contrats et assurances reste à vérifier dans l’application. Cette alerte ne confirme pas à elle seule l’installation de l’application sur son téléphone ni le paramétrage complet des assurances.\n\nApplication : https://f27-proloc.13urgent.fr\n\nSuivi F27 PROLOC')
  return {'request_id':'proloc-owner-first-'+stage+'-20261208','to':'contact@13urgent.fr','subject':'F27 PROLOC — '+('Farouk s’est connecté'if first else'Farouk a activé son accès'),'body':body}
 
 def main():
