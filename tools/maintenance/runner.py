@@ -16,7 +16,7 @@ import send_service_reply as sealed
 
 
 def ssh(application, operation, payload=None):
-    if application not in ('ecmr','tms') or operation not in ('status','diagnose','deploy'):
+    if application not in ('ecmr','tms','proloc') or operation not in ('status','diagnose','deploy'):
         raise ValueError('invalid_operation')
     key = os.environ.get('CHRONOSS_MAINTENANCE_SSH_KEY','').replace('\r\n','\n').lstrip('\ufeff').strip()
     if not key.startswith('-----BEGIN OPENSSH PRIVATE KEY-----'):

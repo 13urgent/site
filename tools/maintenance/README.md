@@ -13,3 +13,11 @@ Les mises à jour transitent dans une demande CMS chiffrée avec certificat éph
 Les résultats techniques sont des artefacts à rétention courte. Ils ne constituent ni une preuve de réception des mails ni une vérification complète du fonctionnement métier.
 
 Pour révoquer l'accès : supprimer le secret Actions ET retirer seulement la ligne contenant `chronoss-maintenance-20261120` dans `/root/.ssh/authorized_keys`. Ne pas effacer les autres clés. La clé privée n'est jamais à coller dans le chat, une issue ou un fichier Git.
+
+## F27 PROLOC
+
+Extension explicitement demandée par le propriétaire le 8 décembre 2026. La même clé restreinte peut exécuter `status proloc`, `diagnose proloc` et `deploy proloc <sha256>` après installation administrateur du point d’entrée actualisé. Le workflow accepte `application: proloc`. Aucune nouvelle clé ni session SSH interactive n’est ajoutée.
+
+La maintenance Proloc ne remplace ni Compose, ni Caddy, ni `.env`, ni les autres applications. Elle remplace le code autorisé, sauvegarde la base SQLite avec le programme existant avant remplacement et garde les sources et l’image précédente. Si le démarrage échoue, elle restaure ces sources et cette image ; une migration de base éventuelle exige une décision de restauration séparée. Comme toute mise à jour de code exécuté, cet accès doit rester réservé aux workflows de confiance.
+
+Pour retirer uniquement Proloc, restaurer par session administrateur `/root/f27-install/maintenance-before-proloc.py` vers `/usr/local/sbin/chronoss-maintenance.py` (root:root, 755). Les accès eCMR/TMS précédents restent disponibles. Pour révoquer toute la clé, suivre la procédure ci-dessus.

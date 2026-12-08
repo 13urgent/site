@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restricted maintenance entry point for the two existing CHRONOSS services.
+"""Restricted maintenance entry point for CHRONOSS, TMS and the owner-authorized F27 PROLOC service.
 
 Only this public SSH key and generic deployment code are installed. No passwords,
 application databases, or application source are embedded in this file.
@@ -22,7 +22,7 @@ import zipfile
 
 PUBLIC_KEY = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGRzy5phJgdwFD7ztkxUU2GavY+09K9r1jxtp5Msr18l chronoss-maintenance-20261120'
 INSTALLED = Path('/usr/local/sbin/chronoss-maintenance.py')
-ROOTS = {'ecmr': Path('/opt/chronoss-ecmr'), 'tms': Path('/opt/13urgent-tms')}
+ROOTS = {'ecmr': Path('/opt/chronoss-ecmr'), 'tms': Path('/opt/13urgent-tms'), 'proloc': Path('/opt/f27-proloc')}
 MAX_ZIP = 5_000_000
 MAX_EXPANDED = 20_000_000
 
@@ -46,6 +46,9 @@ def allowed_path(app, name):
         return False
     if p.suffix in ('.sqlite', '.sqlite3', '.key', '.pem', '.env') or 'test-access' in name:
         return False
+    if app == 'proloc':
+        return (name in ('app.py', 'client_portal.py', 'fleet_care.py', 'documents.py', 'start.py', 'backup.py', 'Dockerfile', '.dockerignore', 'requirements.txt')
+                or p.parts[0] in ('static', 'fonts') and p.suffix.lower() in ('.html', '.js', '.css', '.png', '.jpg', '.svg', '.webmanifest', '.ttf', '.txt'))
     if app == 'ecmr':
         return (len(p.parts) == 1 and (p.suffix == '.py' or name in ('Dockerfile', '.dockerignore', 'requirements.txt'))
                 or p.parts[0] in ('static', 'fonts') and p.suffix.lower() in ('.html', '.js', '.css', '.png', '.jpg', '.svg', '.webmanifest', '.ttf', '.txt')
@@ -77,6 +80,8 @@ def unpack(raw, app, digest):
         if any(hashlib.sha256(data).hexdigest() != hashes[name] for name, data in files.items()):
             raise ValueError('file_digest_invalid')
         required = {'app.py', 'server.py', 'deploy/update_v11.py', 'deploy/maj-v11-empreintes.json', 'Dockerfile'} if app == 'ecmr' else {'pilot_server.py', 'Dockerfile.pilot'}
+        if app == 'proloc':
+            required = {'app.py', 'client_portal.py', 'fleet_care.py', 'documents.py', 'Dockerfile', 'requirements.txt', 'backup.py'}
         if not required <= set(files):
             raise ValueError('archive_runtime_incomplete')
         if app == 'ecmr':
@@ -88,7 +93,7 @@ def unpack(raw, app, digest):
 
 def compose(app):
     root = ROOTS[app]
-    return ['docker', 'compose'] if app == 'ecmr' else ['docker', 'compose', '--env-file', str(root/'deploy/pilot.env'), '-f', str(root/'deploy/compose.pilot.yaml')]
+    return ['docker', 'compose'] if app in ('ecmr', 'proloc') else ['docker', 'compose', '--env-file', str(root/'deploy/pilot.env'), '-f', str(root/'deploy/compose.pilot.yaml')]
 
 
 def run(args, app, **kwargs):
@@ -99,7 +104,7 @@ def status(app):
     result = {'application': app, 'read_only': True, 'application_changes': 0, 'emails_submitted': 0, 'services': {}}
     if not ROOTS[app].is_dir():
         return {**result, 'status': 'directory_missing'}
-    for service in (('app', 'worker', 'https') if app == 'ecmr' else ('tms',)):
+    for service in (('app', 'worker', 'https') if app == 'ecmr' else (('proloc',) if app == 'proloc' else ('tms',))):
         try:
             cid = run(compose(app)+['ps', '-q', service], app).stdout.decode().strip()
             if not re.fullmatch('[a-f0-9]{12,64}', cid):
@@ -150,11 +155,15 @@ def deploy(app, digest, raw):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(p, target)
         image = None
-        if app == 'tms':
-            cid = run(compose(app)+['ps','-q','tms'], app).stdout.decode().strip()
+        service = 'proloc' if app == 'proloc' else 'tms'
+        if app in ('tms', 'proloc'):
+            cid = run(compose(app)+['ps','-q',service], app).stdout.decode().strip()
             image = run(['docker','inspect','--format','{{.Image}}',cid], app).stdout.decode().strip()
-            run(['docker','image','tag',image,'13urgent-tms:before-maintenance-'+stamp.lower()], app)
-            run(['/usr/bin/python3',str(root/'deploy/backup_host.py')], app)
+            run(['docker','image','tag',image,('f27-proloc' if app == 'proloc' else '13urgent-tms')+':before-maintenance-'+stamp.lower()], app)
+            if app == 'proloc':
+                run(compose(app)+['exec','-T','proloc','python','backup.py','--destination','/data/backups'], app)
+            else:
+                run(['/usr/bin/python3',str(root/'deploy/backup_host.py')], app)
         try:
             for name, data in files.items():
                 target = root/name
@@ -166,15 +175,15 @@ def deploy(app, digest, raw):
             if app == 'ecmr':
                 run(['/usr/bin/python3',str(root/'deploy/update_v11.py')], app)
             else:
-                run(compose(app)+['build','tms'], app)
-                run(compose(app)+['up','-d','--no-build','--wait','--wait-timeout','120','tms'], app)
+                run(compose(app)+['build',service], app)
+                run(compose(app)+['up','-d','--no-build','--wait','--wait-timeout','120',service], app)
         except Exception:
             for name, existed in previous.items():
                 if existed: shutil.copy2(backup/name, root/name)
                 else: (root/name).unlink(missing_ok=True)
             if image:
-                run(['docker','image','tag',image,'13urgent-tms:pilot'], app)
-                run(compose(app)+['up','-d','--no-build','--wait','--wait-timeout','120','tms'], app)
+                run(['docker','image','tag',image,('f27-proloc:1.1.0' if app == 'proloc' else '13urgent-tms:pilot')], app)
+                run(compose(app)+['up','-d','--no-build','--wait','--wait-timeout','120',service], app)
             raise
         result = {'application': app, 'version': manifest['version'], 'archive_sha256': digest, 'status': 'update_complete', 'services': status(app)['services']}
         receipt.write_text(json.dumps(result))
