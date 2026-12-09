@@ -1,0 +1,28 @@
+name: Envoi factures F27 Proloc validees
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-59/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: proloc-approved-invoices
+  cancel-in-progress: false
+jobs:
+  invoices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer la verification des signatures
+        run: python -m pip install 'cryptography>=44,<47'
+      - name: Verifier les protections denvoi
+        run: python -m unittest discover -s mailing -p test_proloc_invoice_sender.py
+      - name: Envoyer seulement les factures deja validees
+        env:
+          CONTACT_MAIL_PASSWORD: ${{ secrets.CONTACT_MAIL_PASSWORD }}
+          CHRONOSS_MAINTENANCE_SSH_KEY: ${{ secrets.CHRONOSS_MAINTENANCE_SSH_KEY }}
+        run: python mailing/proloc_invoice_sender.py
