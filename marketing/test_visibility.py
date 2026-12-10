@@ -48,6 +48,19 @@ class VisibilityTests(unittest.TestCase):
         self.assertFalse(report['posts'][1]['matched'])
         self.assertEqual(report['new_posts_created'], 0)
 
+    def test_connection_check_does_not_query_posts_or_expose_ids(self):
+        class Client:
+            def channels(self):
+                return [{'id': 'PRIVATE-CHANNEL', 'label': 'linkedin_founder',
+                         'disconnected': False, 'locked': False, 'queue_paused': False}]
+            def verification_posts(self, channels):
+                raise AssertionError('history must not be queried')
+        report = diagnostic.connection_report(Client())
+        self.assertNotIn('PRIVATE-CHANNEL', json.dumps(report))
+        self.assertFalse(report['post_statuses_checked'])
+        self.assertEqual(report['new_posts_created'], 0)
+        self.assertFalse(report['destinations'][0]['disconnected'])
+
     def test_channel_identity_uses_static_labels_and_surfaces_disconnection(self):
         class Client(diagnostic.VisibilityClient):
             def query(self, query):

@@ -1,6 +1,11 @@
 name: Verifier les destinations et liens Buffer
 on:
   workflow_dispatch:
+    inputs:
+      connections_only:
+        description: Verifier seulement les connexions sans relire les publications
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -20,7 +25,11 @@ jobs:
       - name: Lire les statuts et liens sans publier
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
-        run: python marketing/diagnose_visibility.py
+          CONNECTIONS_ONLY: ${{ inputs.connections_only }}
+        run: |
+          args=()
+          if [ "$CONNECTIONS_ONLY" = "true" ]; then args+=(--connections-only); fi
+          python marketing/diagnose_visibility.py "${args[@]}"
       - name: Conserver uniquement le rapport public filtre
         uses: actions/upload-artifact@v4
         with:

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only checks of approved Buffer destinations and known publication URLs."""
+import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -149,8 +150,20 @@ def read_ledger():
     return json.loads(result.stdout)
 
 
+def connection_report(client):
+    return {'schema_version': 1, 'checked_at': datetime.now(timezone.utc).isoformat(),
+            'mode': 'connections_only', 'new_posts_created': 0,
+            'destinations': [{k: v for k, v in channel.items() if k != 'id'}
+                             for channel in client.channels()],
+            'post_statuses_checked': False}
+
+
 def main():
-    report = diagnose(VisibilityClient(os.environ.get('BUFFER_API_KEY')), read_ledger())
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--connections-only', action='store_true')
+    args = parser.parse_args()
+    client = VisibilityClient(os.environ.get('BUFFER_API_KEY'))
+    report = connection_report(client) if args.connections_only else diagnose(client, read_ledger())
     output = Path('.runtime/visibility-report.json')
     publisher.atomic_json(output, report)
     print(json.dumps(report, ensure_ascii=False))
