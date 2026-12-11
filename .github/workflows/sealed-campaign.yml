@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Installer la verification des signatures requise par les tests
+        run: python -m pip install 'cryptography>=44,<47'
       - name: Verifier les protections de la campagne
         run: python -m unittest discover -s mailing -p 'test_*.py'
       - name: Preparer une cle ephemere privee
