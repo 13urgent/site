@@ -25,7 +25,7 @@ jobs:
   daily:
     name: Deux videos par reseau, voix et musique, file glissante gratuite
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,11 +39,12 @@ jobs:
         timeout-minutes: 2
         run: python -m pip install --disable-pip-version-check --timeout 20 --retries 2 -r marketing/requirements.txt
       - name: Verifier FFmpeg
-        timeout-minutes: 8
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'publish' || inputs.mode == 'migrate' || inputs.mode == 'preview'))
+        timeout-minutes: 18
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo timeout 120 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
-            sudo timeout 300 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends ffmpeg
+            sudo timeout 900 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends ffmpeg
           fi
           ffmpeg -version
       - name: Verifier catalogue, cadence, compatibilite et anti-doublons
