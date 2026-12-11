@@ -1266,9 +1266,14 @@
     },
     "daily2-20261214-s0-linkedin": {
       "fingerprint": "d3ad6f2a3276394ecc34d15124f03727eb75c34364463fec06bb90606e5f8b7e",
-      "status": "intent",
+      "status": "scheduled",
       "created_at": "2026-12-11T17:46:23.568823+00:00",
-      "due_at": "2026-12-14T09:00:00Z"
+      "due_at": "2026-12-14T09:00:00.000Z",
+      "provider_status": "scheduled",
+      "scheduling_type": "automatic",
+      "is_ai_generated": null,
+      "buffer_post_fingerprint": "27fbaef24ee489c86d9702469b9d2c42758a6678191ced595b18bdb3123c766f",
+      "updated_at": "2026-12-11T17:46:25.322898+00:00"
     }
   },
   "daily2_edits": {
