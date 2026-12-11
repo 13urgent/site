@@ -1131,36 +1131,39 @@
     },
     "daily2-20261211-s0-linkedin": {
       "fingerprint": "3ed199a410a1d09212e580f845df7e60eb2270094b816e7e6f07a5d868ffded6",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-08T16:42:02.833757+00:00",
       "due_at": "2026-12-11T09:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": null,
       "buffer_post_fingerprint": "1e0e3b864d2aa8ae527bbe6840532a399b0453f188fedc7a59711b1482156e3e",
-      "updated_at": "2026-12-08T16:42:04.592623+00:00"
+      "updated_at": "2026-12-08T16:42:04.592623+00:00",
+      "sent_at": "2026-12-11T09:02:29.448Z"
     },
     "daily2-20261211-s0-tiktok": {
       "fingerprint": "1d806ced9bf96f1af95426637336affb1cee32276a8d129a6d517463bfa83bcf",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-08T16:42:05.955776+00:00",
       "due_at": "2026-12-11T09:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": true,
       "buffer_post_fingerprint": "79de4395a5a0f085a8b1495621f3ca69a3112cc7d2cfb55bb2325e90d81e015f",
-      "updated_at": "2026-12-08T16:42:07.852257+00:00"
+      "updated_at": "2026-12-08T16:42:07.852257+00:00",
+      "sent_at": "2026-12-11T09:04:17.965Z"
     },
     "daily2-20261211-s1-linkedin": {
       "fingerprint": "7aeaa40a5a7276304b6cbe2ed01dd6bcbf35e7e2c20bba2c2b12c2966f6a2244",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-08T16:42:09.189430+00:00",
       "due_at": "2026-12-11T16:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": null,
       "buffer_post_fingerprint": "1ce4b6f1ac1ee38da3711eca0848c80104837178d3a32f621d99a9a5300fba27",
-      "updated_at": "2026-12-08T16:42:11.209055+00:00"
+      "updated_at": "2026-12-08T16:42:11.209055+00:00",
+      "sent_at": "2026-12-11T16:05:55.449Z"
     },
     "daily2-20261211-s1-tiktok": {
       "fingerprint": "600e470ebb86a69b4e6996d013a202fd06045805eb73c40382cb0ad8af502b14",
