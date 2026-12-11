@@ -1285,6 +1285,12 @@
       "is_ai_generated": true,
       "buffer_post_fingerprint": "41b3b29a4361b2ee8aaf09f6e0c481cb691903176bb331c4928a2c14e6bacf6e",
       "updated_at": "2026-12-11T17:46:28.404448+00:00"
+    },
+    "daily2-20261214-s1-linkedin": {
+      "fingerprint": "92921f628ef31182d7e8c971e1a78fe55fa13720a77bc6678330ca57ef5d7c8a",
+      "status": "intent",
+      "created_at": "2026-12-11T17:46:29.617071+00:00",
+      "due_at": "2026-12-14T16:00:00Z"
     }
   },
   "daily2_edits": {
