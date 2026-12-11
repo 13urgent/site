@@ -2,7 +2,7 @@ name: Envoyer les campagnes commerciales entre 10h et 18h Paris
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17,47 8-16 * * 1-5'
+    - cron: '17,47 8-16 * * *'
 permissions:
   contents: write
 concurrency:
