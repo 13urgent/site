@@ -1371,6 +1371,12 @@
       "is_ai_generated": null,
       "buffer_post_fingerprint": "3c78bee5f1c6c81ec2406d74d4fc6eb917fd744bee5b31ff9336eabe5da84fe5",
       "updated_at": "2026-12-13T19:55:29.320631+00:00"
+    },
+    "daily2-20261216-s0-tiktok": {
+      "fingerprint": "b72ce669f3e58362bf5f2d7c47f0e20c4b52b6dca2603a05e9793bb2e0d290b7",
+      "status": "intent",
+      "created_at": "2026-12-13T19:55:30.500811+00:00",
+      "due_at": "2026-12-16T09:00:00Z"
     }
   },
   "daily2_edits": {
