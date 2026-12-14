@@ -1997,6 +1997,17 @@
         "followup_due_at": "2026-12-21T09:40:25.619796+00:00",
         "followup_count": 0,
         "service_category": "mon_exploit"
+      },
+      "p-acde2873fa4616380e7e": {
+        "status": "intent",
+        "fingerprint": "971a9c1c8ccc75f19bfd534e7ad2d1c26d53a1a2f9579d3484432365200f0513",
+        "message_date": "Mon, 14 Dec 2026 09:40:31 +0000",
+        "created_at": "2026-12-14T09:40:31.974779+00:00",
+        "recipient_fingerprint": "acde2873fa4616380e7e717e401bd8292e4e3dd7831882daf9d48f0a690d1a1d",
+        "followup_allowed": true,
+        "followup_due_at": "2026-12-21T09:40:31.974779+00:00",
+        "followup_count": 0,
+        "service_category": "mon_exploit"
       }
     }
   },
