@@ -1,0 +1,35 @@
+name: Lecture ciblee chiffree du transport Galway
+on:
+  workflow_dispatch:
+    inputs:
+      enquiry_cert_pem:
+        description: Certificat public du destinataire de la seule preuve chiffree
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: enquiry-read-13urgent
+  cancel-in-progress: false
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verifier le ciblage et les noms de fichiers
+        run: python -m unittest discover -s mailing -p test_transport_attachment.py
+      - name: Lire seulement la demande autorisee et chiffrer ses documents
+        env:
+          CONTACT_MAIL_PASSWORD: ${{ secrets.CONTACT_MAIL_PASSWORD }}
+          ENQUIRY_CERT_PEM: ${{ inputs.enquiry_cert_pem }}
+        run: python mailing/retrieve_transport_attachment.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transport-enquiry-encrypted
+          path: ${{ runner.temp }}/transport-enquiry/transport-enquiry.cms
+          retention-days: 1
+          if-no-files-found: error
