@@ -1176,10 +1176,12 @@
         "service_category": "urgent"
       },
       "p-dd6cd64648745157e4a1": {
-        "status": "intent",
+        "status": "accepted_and_archived",
         "fingerprint": "15fc9c0df5c6c294d51a09f8dc4111be77558da954fd9aa71209f8fbfe791cc3",
         "message_date": "Mon, 14 Dec 2026 09:27:23 +0000",
         "created_at": "2026-12-14T09:27:23.329306+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-14T09:27:26.187277+00:00",
         "recipient_fingerprint": "dd6cd64648745157e4a1b88342fa2eed5d8741fd1c3c6e4dd0eef87c0108d6df",
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:27:23.329306+00:00",
