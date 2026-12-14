@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Read-only checks of approved Buffer destinations and known publication URLs."""
 import argparse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 import hashlib
 import json
 import os
@@ -150,6 +151,30 @@ def read_ledger():
     return json.loads(result.stdout)
 
 
+def date_scoped_ledger(state, date_from, date_to):
+    if not date_from and not date_to:
+        return state
+    try:
+        first, last = date.fromisoformat(date_from), date.fromisoformat(date_to)
+    except (TypeError, ValueError):
+        raise publisher.SafeFailure('visibility_date_range_invalid') from None
+    if last < first or (last - first).days > 6:
+        raise publisher.SafeFailure('visibility_date_range_invalid')
+    if state.get('schema_version') != 1 or not isinstance(state.get('posts'), dict):
+        raise publisher.SafeFailure('state_schema')
+    selected = {}
+    for key, record in state['posts'].items():
+        due = timestamp(record.get('due_at'))
+        if due is None:
+            continue
+        day = datetime.fromisoformat(due).astimezone(ZoneInfo('Europe/Paris')).date()
+        if first <= day <= last:
+            selected[key] = record
+    if len(selected) > 30:
+        raise publisher.SafeFailure('visibility_scope_too_large')
+    return {**state, 'posts': selected}
+
+
 def connection_report(client):
     return {'schema_version': 1, 'checked_at': datetime.now(timezone.utc).isoformat(),
             'mode': 'connections_only', 'new_posts_created': 0,
@@ -161,9 +186,11 @@ def connection_report(client):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--connections-only', action='store_true')
+    parser.add_argument('--date-from')
+    parser.add_argument('--date-to')
     args = parser.parse_args()
     client = VisibilityClient(os.environ.get('BUFFER_API_KEY'))
-    report = connection_report(client) if args.connections_only else diagnose(client, read_ledger())
+    report = connection_report(client) if args.connections_only else diagnose(client, date_scoped_ledger(read_ledger(), args.date_from, args.date_to))
     output = Path('.runtime/visibility-report.json')
     publisher.atomic_json(output, report)
     print(json.dumps(report, ensure_ascii=False))

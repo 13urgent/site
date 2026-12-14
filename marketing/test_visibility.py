@@ -48,6 +48,20 @@ class VisibilityTests(unittest.TestCase):
         self.assertFalse(report['posts'][1]['matched'])
         self.assertEqual(report['new_posts_created'], 0)
 
+    def test_date_range_uses_paris_day_and_limits_provider_requests(self):
+        state = {'schema_version': 1, 'posts': {
+            'weekend': {'due_at': '2026-12-11T23:30:00Z'},
+            'monday': {'due_at': '2026-12-13T23:30:00Z'},
+            'old': {'due_at': '2026-11-01T10:00:00Z'},
+            'unknown': {}}}
+        scoped = diagnostic.date_scoped_ledger(state, '2026-12-12', '2026-12-13')
+        self.assertEqual(list(scoped['posts']), ['weekend'])
+        self.assertEqual(len(state['posts']), 4)
+        for start, end in [('2026-12-14', '2026-12-12'), ('bad', '2026-12-13'),
+                           ('2026-12-01', '2026-12-14'), ('2026-12-12', None)]:
+            with self.assertRaises(diagnostic.publisher.SafeFailure):
+                diagnostic.date_scoped_ledger(state, start, end)
+
     def test_connection_check_does_not_query_posts_or_expose_ids(self):
         class Client:
             def channels(self):
