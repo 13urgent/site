@@ -1540,6 +1540,17 @@
         "followup_due_at": "2026-12-21T09:35:57.300396+00:00",
         "followup_count": 0,
         "service_category": "mon_exploit"
+      },
+      "p-5daa39b551a43442aed3": {
+        "status": "intent",
+        "fingerprint": "af8a70937fce7050e73a65874770ba8ebeb6fa0015997479033f3dd749911f1b",
+        "message_date": "Mon, 14 Dec 2026 09:36:04 +0000",
+        "created_at": "2026-12-14T09:36:04.356380+00:00",
+        "recipient_fingerprint": "5daa39b551a43442aed397126571e2b357f257d390a58267c6c5ff1e8608568f",
+        "followup_allowed": true,
+        "followup_due_at": "2026-12-21T09:36:04.356380+00:00",
+        "followup_count": 0,
+        "service_category": "mon_exploit"
       }
     }
   },
