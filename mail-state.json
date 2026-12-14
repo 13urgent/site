@@ -1804,10 +1804,12 @@
     },
     "commercial-national-20261214-lot3-v1": {
       "p-635026a1f81843773674": {
-        "status": "intent",
+        "status": "accepted_and_archived",
         "fingerprint": "f985febcb1853783d8f33265da39e0f713c5b9fe35e21c19815b1040f3e58c5c",
         "message_date": "Mon, 14 Dec 2026 09:38:52 +0000",
         "created_at": "2026-12-14T09:38:54.874755+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-14T09:38:58.006799+00:00",
         "recipient_fingerprint": "635026a1f818437736744ffefdd6b16e1c328c04e1a5ae7d169b7beb65b4ba87",
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:38:54.874755+00:00",
