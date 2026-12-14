@@ -1278,6 +1278,17 @@
         "followup_due_at": "2026-12-21T09:28:07.464505+00:00",
         "followup_count": 0,
         "service_category": "urgent"
+      },
+      "p-a2c5facbf57e8e642968": {
+        "status": "intent",
+        "fingerprint": "44909288081d04905a1d45d1f6f8924d4f43566fbb62d4afdf2e11d47a12b881",
+        "message_date": "Mon, 14 Dec 2026 09:28:13 +0000",
+        "created_at": "2026-12-14T09:28:13.692026+00:00",
+        "recipient_fingerprint": "a2c5facbf57e8e642968c1064108bd2d5a45e2e7e6d598e115564288dae90205",
+        "followup_allowed": true,
+        "followup_due_at": "2026-12-21T09:28:13.692026+00:00",
+        "followup_count": 0,
+        "service_category": "urgent"
       }
     }
   },
