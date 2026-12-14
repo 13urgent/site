@@ -1293,10 +1293,12 @@
         "service_category": "urgent"
       },
       "p-49c51da86aae2691f3af": {
-        "status": "intent",
+        "status": "accepted_and_archived",
         "fingerprint": "bb741d90b9b13facecffddfd645ffc9e06b80abade250aa9ef1fdd39ac9aacf7",
         "message_date": "Mon, 14 Dec 2026 09:28:19 +0000",
         "created_at": "2026-12-14T09:28:19.977607+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-14T09:28:22.873046+00:00",
         "recipient_fingerprint": "49c51da86aae2691f3afa8b19e3067f55e662eabdb7bba982bac0245ff6d3563",
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:28:19.977607+00:00",
