@@ -2090,10 +2090,12 @@
         "service_category": "mon_exploit"
       },
       "p-7462e370ff396fd29a6b": {
-        "status": "intent",
+        "status": "accepted_and_archived",
         "fingerprint": "e18a4e7716a1eeaf8b479355b2f86511842b5954d915a0ac5b6a212cb79ca9f5",
         "message_date": "Mon, 14 Dec 2026 09:41:17 +0000",
         "created_at": "2026-12-14T09:41:17.772772+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-14T09:41:21.132843+00:00",
         "recipient_fingerprint": "7462e370ff396fd29a6badd405bedbd8211880394f214d6dec88e48ed32cb213",
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:41:17.772772+00:00",
