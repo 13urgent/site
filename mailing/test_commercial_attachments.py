@@ -16,7 +16,7 @@ class AttachmentTests(unittest.TestCase):
    fetch.assert_not_called()
  def test_wrong_hash_or_redirect_fails_before_any_message(self):
   url=a.PDF_ATTACHMENTS['urgent'][0]
-  with patch.object(a,'urlopen',return_value=self.response(b'%PDF-1.4 WRONG',url)):
+  with patch.object(a,'urlopen',side_effect=lambda *args,**kwargs:self.response(b'%PDF-1.4 WRONG',url)), patch.object(a.time,'sleep'):
    with self.assertRaisesRegex(a.CampaignError,'attachment_integrity_failed'):a.verified_pdf('urgent')
   with patch.object(a,'urlopen',return_value=self.response(b'%PDF-1.4','https://elsewhere.test')):
    with self.assertRaisesRegex(a.CampaignError,'attachment_redirect_not_authorized'):a.verified_pdf('urgent')

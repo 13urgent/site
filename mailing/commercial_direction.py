@@ -39,9 +39,16 @@ def index(state):
     result={}
     for cid,records in state.get('campaigns',{}).items():
         for rid,r in records.items():
-            eligible=cid.startswith(('prospection-','acquisition-','direction-')) or cid=='service-replies-v1' and rid.startswith(('inbound-','followup-','direction-ack-'))
+            eligible=cid.startswith(('prospection-','acquisition-','direction-','commercial-national-')) or cid=='service-replies-v1' and rid.startswith(('inbound-','followup-','direction-ack-'))
             if eligible and re.fullmatch('[0-9a-f]{64}',r.get('fingerprint','')):result[r['fingerprint']]=r
     return result
+
+def linked_records(refs, known, sender):
+    sender_hash = h(sender.lower())
+    return [known[fp[1:].split('@')[0].lower()] for fp in refs
+            if fp[1:].split('@')[0].lower() in known
+            and known[fp[1:].split('@')[0].lower()].get('recipient_fingerprint', sender_hash) == sender_hash]
+
 
 def header_candidate(raw,state):
     m=BytesParser(policy=policy.default).parsebytes(raw,headersonly=True)
@@ -51,7 +58,7 @@ def header_candidate(raw,state):
     if str(m.get('Auto-Submitted','no')).lower()!='no' or str(m.get('Precedence','')).lower() in ('bulk','list','junk') or m.get('List-Id') or m.get('List-Unsubscribe') or m.get('X-Autoreply') or m.get('X-Autorespond'):return False
     if m.get_content_type()=='multipart/report' or str(m.get('X-Spam-Flag','')).upper()=='YES':return False
     refs=set(incoming.OWN_ID.findall(str(m.get('References',''))+' '+str(m.get('In-Reply-To',''))));known=index(state)
-    linked=any(fp[1:].split('@')[0].lower() in known for fp in refs)
+    linked=bool(linked_records(refs,known,sender))
     subject=incoming.folded(str(m.get('Subject','')))
     explicit_tms=bool(re.search(r'mon\s*exploit',subject)) and bool(re.search(r'essai|test|demande|information|demo',subject))
     return linked or explicit_tms
@@ -73,7 +80,8 @@ def describe(raw,state,now):
     intent_lines=[incoming.folded(line) for line in text.splitlines()[:10] if line.strip() and 'repondez stop' not in incoming.folded(line) and not incoming.folded(line).startswith('si vous')]
     stop=any(re.fullmatch(r'stop[.!]?',line) or re.search(r'desinscri|retir.*liste|ne.*plus.*(?:contact|recev)|plus.*(?:contacter|messages)|arret.*envoi',line) for line in intent_lines)
     declined=bool(re.search(r'(?:pas|plus) interesse|aucun besoin|pas de besoin|non merci|ne (?:suis|sommes).*pas interesse',f[:1200]))
-    tms=bool(re.search(r'mon\s*exploit',incoming.folded(subject+' '+text)))
+    refs=set(incoming.OWN_ID.findall(str(m.get('References',''))+' '+str(m.get('In-Reply-To',''))))
+    tms=bool(re.search(r'mon\s*exploit',incoming.folded(subject+' '+text))) or any(r.get('service_category')=='mon_exploit' for r in linked_records(refs,index(state),sender))
     receipt=bool(re.search(r'message recu|accuse de reception|nous avons bien recu',incoming.folded(subject+' '+text[:500]))) and bool(re.search(r'48h|72h|automatique|patience|en general',f))
     category='opposition' if stop else 'declined' if declined else 'automated_receipt' if receipt else 'mon_exploit' if tms else 'transport_a_qualifier'
     auth=' '.join(str(v) for v in m.get_all('Authentication-Results',[])).lower()

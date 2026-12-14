@@ -45,11 +45,22 @@ PDF_ATTACHMENTS={
 def verified_pdf(key):
  if key not in PDF_ATTACHMENTS:raise CampaignError('attachment_not_authorized')
  url,filename,digest=PDF_ATTACHMENTS[key]
- with urlopen(Request(url,headers={'User-Agent':'13URGENT-commercial/1.0'}),timeout=20) as response:
-  if response.url!=url:raise CampaignError('attachment_redirect_not_authorized')
-  raw=response.read(1000001)
- if len(raw)>1000000 or not raw.startswith(b'%PDF-') or hashlib.sha256(raw).hexdigest()!=digest:raise CampaignError('attachment_integrity_failed')
- return raw,filename,digest
+ for attempt in range(3):
+  try:
+   with urlopen(Request(url,headers={'User-Agent':'13URGENT-commercial/1.0'}),timeout=20) as response:
+    if response.url!=url:raise CampaignError('attachment_redirect_not_authorized')
+    raw=response.read(1000001)
+  except CampaignError:
+   raise
+  except Exception:
+   if attempt==2:raise CampaignError('attachment_download_failed') from None
+  else:
+   if len(raw)<=1000000 and raw.startswith(b'%PDF-') and hashlib.sha256(raw).hexdigest()==digest:
+    return raw,filename,digest
+   if attempt==2:raise CampaignError('attachment_integrity_failed')
+  time.sleep(1)
+ raise CampaignError('attachment_integrity_failed')
+
 
 def message(row,campaign_id,message_date=None):
     address=recipient(row)

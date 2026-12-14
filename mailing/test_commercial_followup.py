@@ -30,3 +30,9 @@ class FollowupTests(unittest.TestCase):
    def uid(self,action,*args):return ('OK',[b'1']) if action=='SEARCH' else ('OK',[(b'1',m.as_bytes())])
   class Archive:client=Client()
   with self.assertRaisesRegex(f.agent.CampaignError,'original_sent_recipient_mismatch'):f.original(Archive(),self.record())
+
+ def test_new_national_campaign_obeys_same_single_followup_and_stop_rules(self):
+  state=self.state();state['campaigns']['commercial-national-20261214-lot1-v1']=state['campaigns'].pop('direction-test')
+  self.assertEqual(len(f.eligible(state,NOW)),1)
+  state['campaigns']['commercial-national-20261214-lot1-v1']['p1']['opted_out']=True
+  self.assertEqual(f.eligible(state,NOW),[])

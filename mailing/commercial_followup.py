@@ -16,7 +16,7 @@ import send_service_reply as service
 def eligible(state,now):
     suppressed=set(state.get('suppressed_hashes',[]));result=[]
     for cid,rows in state.get('campaigns',{}).items():
-        if not cid.startswith('direction-'):continue
+        if not cid.startswith(('direction-','commercial-national-')):continue
         for rid,r in rows.items():
             if r.get('followup_allowed') is not True or r.get('followup_count',0)!=0 or r.get('status')!='accepted_and_archived':continue
             if r.get('response_received_to_qualify') or r.get('opted_out') or r.get('blocked_for_resend') or r.get('delivery_status')=='hard_bounced' or r.get('recipient_fingerprint') in suppressed:continue

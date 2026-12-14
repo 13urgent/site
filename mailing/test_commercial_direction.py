@@ -55,3 +55,12 @@ class DirectionTests(unittest.TestCase):
  def test_decline_and_greeting_before_stop_never_trigger_questionnaire(self):
   for text,cat in [('Bonjour,\nJe ne suis pas intéressé.','declined'),('Bonjour,\nMerci de ne plus nous contacter.','opposition')]:
    r=d.describe(self.raw(body=text),self.state(),NOW);self.assertEqual(r['category'],cat);self.assertFalse(r['tms_ack_eligible'])
+
+ def test_new_national_campaign_reply_and_opposition_are_routed(self):
+  state={'schema_version':1,'campaigns':{'commercial-national-20261214-lot1-v1':{'p1':{'fingerprint':'a'*64,'recipient_fingerprint':d.h('contact@example.test'),'service_category':'mon_exploit'}}},'suppressed':[]}
+  r=d.describe(self.raw(subject='Re: votre proposition',body='TEST pour quatre chauffeurs',References='<'+('a'*64)+'@13urgent.fr>'),state,NOW)
+  self.assertEqual(r['category'],'mon_exploit');self.assertTrue(r['tms_ack_eligible'])
+  r=d.describe(self.raw(subject='Re: votre proposition',body='STOP',References='<'+('a'*64)+'@13urgent.fr>'),state,NOW)
+  self.assertEqual(r['category'],'opposition');self.assertFalse(r['tms_ack_eligible'])
+  state['campaigns']['commercial-national-20261214-lot1-v1']['p1']['recipient_fingerprint']=d.h('someone-else@example.test')
+  self.assertIsNone(d.describe(self.raw(subject='Re: votre proposition',body='TEST',References='<'+('a'*64)+'@13urgent.fr>'),state,NOW))
