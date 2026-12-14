@@ -1643,7 +1643,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:36:47.247967+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.1.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-b77e4cc1224b72ac2e8e": {
         "status": "accepted_and_archived",
@@ -1721,7 +1726,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:37:23.975870+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.7.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-59ddeeb911684cd4a0c7": {
         "status": "accepted_and_archived",
@@ -1773,7 +1783,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:37:48.275132+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.1.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-f2fc70d034eb8f371f60": {
         "status": "accepted_and_archived",
@@ -2061,7 +2076,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:40:58.355413+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.4.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-21124de4619a498372d8": {
         "status": "accepted_and_archived",
@@ -2100,7 +2120,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:41:17.772772+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.1.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-a909bd4f6e914fdc35f3": {
         "status": "accepted_and_archived",
@@ -2141,7 +2166,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:42:19.820676+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.4.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-bfcc6a947ad218f3aae0": {
         "status": "accepted_and_archived",
@@ -2349,7 +2379,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:43:53.111882+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.0.0",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-9759d0139fa80eca33ca": {
         "status": "accepted_and_archived",
@@ -2414,7 +2449,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:44:23.350087+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.4.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-14T09:45:55.208547+00:00"
       },
       "p-c0a584c3abad367b57c9": {
         "status": "accepted_and_archived",
