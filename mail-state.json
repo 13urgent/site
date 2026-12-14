@@ -2049,6 +2049,17 @@
         "followup_due_at": "2026-12-21T09:40:51.742275+00:00",
         "followup_count": 0,
         "service_category": "mon_exploit"
+      },
+      "p-80b5f8584e94f1359d66": {
+        "status": "intent",
+        "fingerprint": "d2228dba4cd5581a602337f4fbe48eff877e873222ff1254701abe9976779762",
+        "message_date": "Mon, 14 Dec 2026 09:40:58 +0000",
+        "created_at": "2026-12-14T09:40:58.355413+00:00",
+        "recipient_fingerprint": "80b5f8584e94f1359d6649c421aaf5900fca46446ba47d1d1497b2446a93723f",
+        "followup_allowed": true,
+        "followup_due_at": "2026-12-21T09:40:58.355413+00:00",
+        "followup_count": 0,
+        "service_category": "mon_exploit"
       }
     }
   },
