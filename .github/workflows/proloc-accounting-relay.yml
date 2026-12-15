@@ -1,0 +1,27 @@
+name: Recuperer les justificatifs F27 PROTRANS
+on:
+  schedule:
+    - cron: '3-59/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: proloc-accounting-relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'cryptography>=44,<47'
+      - name: Verifier le perimetre et la lecture seule
+        run: python -m unittest discover -s mailing -p test_proloc_accounting_relay.py
+      - name: Lire seulement les documents de la boite administrative
+        env:
+          CONTACT_MAIL_PASSWORD: ${{ secrets.CONTACT_MAIL_PASSWORD }}
+          CHRONOSS_MAINTENANCE_SSH_KEY: ${{ secrets.CHRONOSS_MAINTENANCE_SSH_KEY }}
+        run: python mailing/proloc_accounting_relay.py
