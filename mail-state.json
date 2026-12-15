@@ -2011,7 +2011,12 @@
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:40:25.619796+00:00",
         "followup_count": 0,
-        "service_category": "mon_exploit"
+        "service_category": "mon_exploit",
+        "delivery_status": "hard_bounced",
+        "delivery_code": "5.1.1",
+        "blocked_for_resend": true,
+        "bounce_source": "matched_delivery_report",
+        "bounce_checked_at": "2026-12-15T04:59:06.582741+00:00"
       },
       "p-acde2873fa4616380e7e": {
         "status": "accepted_and_archived",
