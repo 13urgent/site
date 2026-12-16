@@ -2529,10 +2529,12 @@
         "service_category": "mon_exploit"
       },
       "p-d356dc33deeeca9bdb70": {
-        "status": "intent",
+        "status": "accepted_and_archived",
         "fingerprint": "d038c46017848cb40024a95c763be7d478f2fae01058fdc7ce3bc897c0f04209",
         "message_date": "Wed, 16 Dec 2026 12:27:15 +0000",
         "created_at": "2026-12-16T12:27:15.873718+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-16T12:27:18.928614+00:00",
         "recipient_fingerprint": "d356dc33deeeca9bdb70d473839be669e7cae9061b96be0a94ebbb21af670ecc",
         "followup_allowed": true,
         "followup_due_at": "2026-12-23T12:27:15.873718+00:00",
