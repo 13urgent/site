@@ -19,15 +19,15 @@ STORE='commercial-direction-v1'
 ACK='''Bonjour,
 
 Merci pour votre intérêt pour Mon Exploit. Pour préparer votre proposition et votre essai, pouvez-vous nous préciser :
-- le nombre de comptes bureau et de chauffeurs ;
-- le nombre approximatif de missions par mois ;
-- la tâche que vous souhaitez simplifier en priorité ;
-- les donneurs d’ordre et les raccordements EDI indispensables ?
+- votre activité et vos établissements : location, artisanat, commerce, transport ou autre ;
+- le nombre de personnes qui utiliseraient l’outil, au bureau et sur le terrain ;
+- vos besoins prioritaires : planning, matériel, suivi du stock, commandes, expéditions, interventions ou documents ;
+- vos volumes habituels et les logiciels ou raccordements à étudier ?
 
 Vous pouvez répondre directement à ce message, sans appel téléphonique.
 Présentation, brochure et tarifs : https://13urgent.fr/mon-exploit.html
 
-Nous vous confirmerons par écrit le périmètre disponible, le tarif et la date de remise des accès avant de démarrer. L’essai gratuit de 30 jours commence à cette remise. Aucun compte, abonnement payant ou renouvellement automatique n’est créé par cet échange.
+Nous étudierons ensemble les adaptations utiles à votre activité. Le périmètre disponible, les évolutions retenues, le tarif et la date de remise des accès seront confirmés par écrit avant de démarrer. L’essai gratuit de 30 jours commence à cette remise. Aucun compte, abonnement payant ou renouvellement automatique n’est créé par cet échange.
 
 Cordialement,
 L’équipe CHRONOSS — Mon Exploit

@@ -48,8 +48,8 @@ def followup_body(category):
     if category=='mon_exploit':
         return '''Bonjour,
 
-Je reviens une seule fois sur notre présentation de Mon Exploit. Souhaitez-vous étudier un essai pour simplifier les échanges entre le bureau et vos chauffeurs ?
-Répondez TEST avec votre nombre de chauffeurs et le point que vous souhaitez améliorer ; nous pouvons avancer par e-mail, sans appel.
+Je reviens une seule fois sur notre présentation de Mon Exploit. Souhaitez-vous étudier un outil adapté à votre activité pour simplifier vos plannings, vos documents et les échanges avec votre équipe ?
+Répondez TEST avec votre activité, le nombre de personnes concernées et le besoin à étudier : matériel, stock, expéditions, interventions ou missions. Nous pouvons avancer par e-mail, sans appel.
 Présentation, tarifs et brochure : https://13urgent.fr/mon-exploit.html
 L’essai gratuit de 30 jours commence à la remise des accès, après confirmation du périmètre, sans renouvellement payant automatique.
 
