@@ -1,0 +1,54 @@
+name: Programmer les nouvelles videos autorisees du chauffeur
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [probe, publish]
+        default: probe
+permissions:
+  contents: write
+concurrency:
+  group: marketing-13urgent
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check -r marketing/requirements.txt
+      - name: Installer FFmpeg pour le montage
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 update
+            sudo apt-get -o Acquire::Retries=2 install -y --no-install-recommends ffmpeg
+          fi
+      - name: Verifier les protections et les creneaux
+        run: |
+          python -m unittest discover -s marketing/publisher -p 'test_*.py'
+          python -m unittest discover -s marketing -p test_rotation.py
+          python -m unittest discover -s marketing -p test_daily_v2.py
+          python -m unittest discover -s marketing -p test_owner_footage.py
+      - name: Monter et programmer les seules videos autorisees
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          RUN_MODE: ${{ inputs.mode }}
+          MARKETING_FONT_DIR: marketing/video/assets/fonts
+          MARKETING_MEDIA_CACHE: .runtime/approved-sources
+        run: python marketing/schedule_owner_footage.py --mode "$RUN_MODE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-action-video-proof
+          path: |
+            .runtime/owner-action-result.json
+            .runtime/output/*/manifest.json
+            .runtime/output/*/cover.jpg
+          retention-days: 7
+          if-no-files-found: ignore

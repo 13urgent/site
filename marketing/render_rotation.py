@@ -18,6 +18,33 @@ SOURCES={
 'mon_exploit':{'local':'/workspace/montage-20s-20261123/13URGENT-MONEXPLOIT-VOIX-CORRIGEE.mp4','url':'https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/monexploit-20261123/13urgent-monexploit-voix-corrigee-20s.mp4'},
 'chronoss':{'local':'/workspace/site/videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4','url':'https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4'},
 }
+
+# Owner-provided action footage approved for social use on 16 December 2026.
+OWNER_FOOTAGE={'url':'https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/owner-actions-20261216/driver-actions.mp4','sha256':'9e1ba68088b04b1b48b3701d12b30ce2d946c0b5eb325505d16bb8db5ed081f2'}
+def owner_footage(topic,cache):
+    if topic.get('visual_footage')!='owner-actions-20261216':return None
+    if topic.get('service')not in ('urgent','mon_exploit'):raise ValueError('owner_footage_service_invalid')
+    local=Path('/workspace/attachments/a5d8cc96-2357-448b-8de3-1126a61b458c/kling_20261216_VIDEO_Cr_e_une_v_4634_0.mp4')
+    if local.exists()and hashlib.sha256(local.read_bytes()).hexdigest()==OWNER_FOOTAGE['sha256']:return local
+    target=cache/'owner-actions-20261216.mp4'
+    if target.exists():
+        if hashlib.sha256(target.read_bytes()).hexdigest()!=OWNER_FOOTAGE['sha256']:raise RuntimeError('owner_footage_integrity_failed')
+        return target
+    target.parent.mkdir(parents=True,exist_ok=True);part=target.with_suffix('.part');digest=hashlib.sha256();size=0
+    try:
+        with urlopen(Request(OWNER_FOOTAGE['url'],headers={'User-Agent':'13URGENT-approved-footage/1.0'}),timeout=45)as response,part.open('wb')as stream:
+            if response.status!=200:raise RuntimeError('owner_footage_download_failed')
+            while True:
+                chunk=response.read(65536)
+                if not chunk:break
+                size+=len(chunk)
+                if size>32*1024*1024:raise RuntimeError('owner_footage_size_invalid')
+                digest.update(chunk);stream.write(chunk)
+        if digest.hexdigest()!=OWNER_FOOTAGE['sha256']:raise RuntimeError('owner_footage_integrity_failed')
+        part.replace(target);return target
+    finally:
+        if part.exists():part.unlink()
+
 MUSIC_LOCAL=Path('/workspace/13urgent-activation-marketing-20261106/video/example/musique-originale.wav')
 MUSIC_URL='https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/rotation-20261127/original-background.wav'
 PALETTES=[('#0c1825','#172c3d','#ed263d','#ffffff','#c1d1dd'),('#f3f0e9','#ffffff','#c51b32','#132c3e','#405a69'),('#102d32','#1b4245','#f4c45c','#ffffff','#c0d9d8'),('#202139','#323450','#f6788b','#ffffff','#cdd0eb')]
@@ -174,8 +201,10 @@ def render(topic,day,slot,outputdir,**kwargs):
     if topic.get('service') not in SOURCES or not topic.get('cta_url','').startswith('https://13urgent.fr/'):raise ValueError('topic_not_authorized')
     cache=Path(os.environ.get('MARKETING_MEDIA_CACHE',str(output.parent/'approved-sources')))
     source=source_for(topic['service'],cache)
+    footage=owner_footage(topic,cache)
     music=MUSIC_LOCAL if MUSIC_LOCAL.exists() else fetch(os.environ.get('MARKETING_MUSIC_URL',MUSIC_URL),cache/'original-background.wav')
-    info=probe(source);duration=float(info['format']['duration']);video_stream=next(s for s in info['streams'] if s['codec_type']=='video')
+    info=probe(source);duration=float(info['format']['duration']);visual_info=probe(footage)if footage else info;video_stream=next(s for s in visual_info['streams'] if s['codec_type']=='video')
+    if footage and not 5<=duration<=30.05:raise RuntimeError('owner_footage_voice_duration_unsupported')
     audio_stream=next((s for s in info['streams'] if s['codec_type']=='audio'),None)
     if not audio_stream:raise RuntimeError('approved_voice_missing')
     source_metrics=audio_metrics(source)
@@ -204,7 +233,7 @@ def render(topic,day,slot,outputdir,**kwargs):
     draw.text((42,1054),'13urgent.fr',font=font(38),fill=white)
     path=urlsplit(topic['cta_url']).path
     draw.text((42,1106),path,font=font(25),fill=accent)
-    draw.text((42,1190),'Présentation du service · aucune donnée client',font=font(16,False),fill=muted)
+    draw.text((42,1190),'Mise en scène publicitaire · séquences générées'if footage else'Présentation du service · aucune donnée client',font=font(16,False),fill=muted)
     overlay=output/'layout.png';canvas.save(overlay)
     scenes=[output/'business-panel-1.png',output/'business-panel-2.png']
     business_kinds=[business_panel(topic,pane,PALETTES[int(topic.get('palette',0))%4],i,path) for i,path in enumerate(scenes)]
@@ -218,7 +247,17 @@ def render(topic,day,slot,outputdir,**kwargs):
              f'[2:a]aresample=48000,volume=0.22,afade=t=in:d=0.6,afade=t=out:st={afade}:d=1.2[bed];'
              '[bed][side]sidechaincompress=threshold=0.10:ratio=3:attack=20:release=300[ducked];'
              '[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]')
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-loop','1','-i',str(overlay),'-stream_loop','-1','-i',str(music),'-loop','1','-i',str(scenes[0]),'-loop','1','-i',str(scenes[1]),'-filter_complex',filters,'-map','[v]','-map','[a]','-t',str(duration),'-c:v','libx264','-preset','veryfast','-crf','23','-threads','2','-c:a','aac','-b:a','128k','-ar','48000','-ac','2','-movflags','+faststart',str(target)],check=True)
+    inputs=['ffmpeg','-v','error','-y','-i',str(source),'-loop','1','-i',str(overlay),'-stream_loop','-1','-i',str(music),'-loop','1','-i',str(scenes[0]),'-loop','1','-i',str(scenes[1])]
+    if footage:
+        inputs+=['-i',str(footage)]
+        a=duration*.30;b=duration*.30;c=duration-a-b
+        visual=(f'[5:v]split=3[f0][f1][f2];[f0]trim=start=0.25:duration={a},setpts=PTS-STARTPTS[t0];'
+                f'[f1]trim=start=11.5:duration={b},setpts=PTS-STARTPTS[t1];[f2]trim=start=23:duration={c},setpts=PTS-STARTPTS[t2];'
+                f'[t0][t1][t2]concat=n=3:v=1:a=0,scale={vw}:{vh},fps=24,setsar=1[master];[1:v][master]overlay={x}:{y}:shortest=1,fps=24,format=yuv420p[v];')
+        # Preserve the reviewed narration and speech-ducked original music exactly.
+        filters=visual+filters[filters.index('[0:a]'):]
+        business_kinds=[]
+    subprocess.run(inputs+['-filter_complex_threads','1','-filter_complex',filters,'-map','[v]','-map','[a]','-t',str(duration),'-c:v','libx264','-preset','veryfast','-crf','23','-threads','2','-c:a','aac','-b:a','128k','-ar','48000','-ac','2','-movflags','+faststart',str(target)],check=True)
     result=probe(target);vs=next(s for s in result['streams'] if s['codec_type']=='video');audio=next((s for s in result['streams'] if s['codec_type']=='audio'),None)
     measured=audio_metrics(target)
     if (vs['width'],vs['height'],vs['codec_name'])!=(720,1280,'h264') or not audio or audio['codec_name']!='aac' or measured['mean_db'] < -35 or abs(float(result['format']['duration'])-duration)>.15:raise RuntimeError('render_verification_failed')
@@ -226,6 +265,9 @@ def render(topic,day,slot,outputdir,**kwargs):
     if correlation<0.65:raise RuntimeError('approved_voice_not_preserved_in_mix')
     cover=output/'cover.jpg';subprocess.run(['ffmpeg','-v','error','-y','-ss','1','-i',str(target),'-frames:v','1',str(cover)],check=True)
     manifest={'schema_version':2,'topic_id':topic['id'],'service':topic['service'],'editorial_date':day.isoformat(),'slot':slot,'video_file':target.name,'duration_seconds':duration,'width':720,'height':1280,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'voice':{'present':True,'source_url':SOURCES[topic['service']]['url'],'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'source_metrics':source_metrics,'content_and_tempo_preserved':True,'correlation_to_approved_source':correlation,'new_voice_generation':False},'music':{'kind':'previously_approved_original_instrumental','url':MUSIC_URL,'volume_factor_before_ducking':0.22,'ducked_under_speech':True,'paid_music':False,'verified_trend':False},'audio_metrics':measured,'visual_style':style,'business_diagrams':business_kinds,'animated_business_panels':True,'palette':topic.get('palette',0),'cta_url':topic['cta_url'],'client_data':False,'ai_disclosure_required':True,'publication_status':'not_published','limitations':['Prepared editorial rotation, not autonomous live trend research.','Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook.']}
+    if footage:
+        manifest['visual_footage']={**OWNER_FOOTAGE,'owner_authorized_on':'2026-12-16','actual_subject_motion':True,'kling_watermark_preserved':True}
+        manifest['animated_business_panels']=False
     mp=output/'manifest.json';mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     (output/'caption-linkedin.txt').write_text(topic['linkedin']+'\n');(output/'caption-tiktok.txt').write_text(topic['tiktok']+'\n')
     return {'video':str(target),'manifest':str(mp),'cover':str(cover),'duration':duration,'topic_id':topic['id']}
