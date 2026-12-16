@@ -69,7 +69,7 @@ def message(row,campaign_id,message_date=None):
     if not isinstance(subject,str) or not subject.strip() or '\r' in subject or '\n' in subject:raise CampaignError('subject_invalid')
     if not isinstance(body,str) or not body.strip():raise CampaignError('body_invalid')
     if 'STOP' not in body:body+='\n\nSi vous ne souhaitez plus recevoir nos messages, répondez STOP.'
-    m=EmailMessage(policy=policy.SMTP);m['From']='13 URGENT — Équipe commerciale <'+SENDER+'>';m['To']=address;m['Cc']=COPY;m['Reply-To']=SENDER
+    m=EmailMessage(policy=policy.SMTP);m['From']='13 URGENT — Équipe commerciale <'+SENDER+'>';m['To']=address;m['Reply-To']=SENDER
     m['Subject']=subject;m['Date']=message_date or format_datetime(datetime.now(timezone.utc))
     attachment=verified_pdf(row['pdf_attachment']) if row.get('pdf_attachment') else None
     attachment_identity='\npdf:'+attachment[2] if attachment else ''
@@ -206,7 +206,7 @@ def run(campaign,state_path,execute=False,smtp_factory=None,password=None,now=No
             record={'status':'intent','fingerprint':fingerprint,'message_date':str(mail['Date']),'created_at':datetime.now(timezone.utc).isoformat()}
             records[row['id']]=record;persist()
             try:
-                refused=connection.send_message(mail,from_addr=SENDER,to_addrs=[address,COPY])
+                refused=connection.send_message(mail,from_addr=SENDER,to_addrs=[address])
             except Exception:
                 record['status']='uncertain_do_not_retry';persist();results.append({'id':row['id'],'status':record['status']});break
             record['status']='partial_acceptance' if refused else 'accepted_archive_pending'

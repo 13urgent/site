@@ -37,6 +37,9 @@ class ServiceReplyTests(unittest.TestCase):
         self.assertEqual(self.send(smtp, archive)['status'], 'already_recorded')
         self.assertEqual(len(smtp.calls), 1)
         self.assertEqual(len(archive.calls), 1)
+        self.assertEqual(smtp.calls[0][2], [self.payload['to']])
+        self.assertIsNone(smtp.calls[0][0]['Cc'])
+        self.assertIsNone(smtp.calls[0][0]['Bcc'])
         self.assertNotIn('person@example.net', self.state.read_text())
         self.assertNotIn('STOP', smtp.calls[0][0].get_content())
 

@@ -30,12 +30,12 @@ class Tests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.state=Path(self.tmp.name)/'state.json';self.campaign={'campaign_id':'novembre2026','send_not_before':'2026-11-09T08:30:00+01:00','recipients':[copy.deepcopy(ROW)]};self.now=datetime(2026,11,9,9,tzinfo=timezone.utc)
  def execute(self,smtp,archive,**kwargs):return a.run(self.campaign,self.state,True,lambda:smtp,'test-secret',self.now,wait=lambda s:None,archive_factory=lambda:archive,**kwargs)
- def test_preview_never_connects_and_sets_contact_sender_copy_optout(self):
+ def test_preview_never_connects_and_sets_sender_without_copy(self):
   rows=a.run(self.campaign,self.state,smtp_factory=lambda:(_ for _ in ()).throw(Exception()))
-  self.assertEqual(rows[0]['status'],'ready_preview');text=rows[0]['message'];self.assertIn(a.COPY,text);self.assertIn(a.SENDER,text);self.assertNotIn('commercial@13urgent.fr',text);self.assertIn('STOP',text);self.assertFalse(self.state.exists())
+  self.assertEqual(rows[0]['status'],'ready_preview');text=rows[0]['message'];self.assertNotIn('\nCc:',text);self.assertNotIn('\nBcc:',text);self.assertIn(a.SENDER,text);self.assertNotIn('commercial@13urgent.fr',text);self.assertIn('STOP',text);self.assertFalse(self.state.exists())
  def test_send_archives_in_sent_and_deduplicates_on_rerun(self):
   smtp=SMTP();archive=Archive();r=self.execute(smtp,archive)
-  self.assertEqual(r[0]['status'],'accepted_and_archived');self.assertEqual(smtp.calls[0][2],[ROW['to'],a.COPY]);self.assertEqual(smtp.calls[0][1],'contact@13urgent.fr');self.assertEqual(len(archive.calls),1)
+  self.assertEqual(r[0]['status'],'accepted_and_archived');self.assertEqual(smtp.calls[0][2],[ROW['to']]);self.assertEqual(smtp.calls[0][1],'contact@13urgent.fr');self.assertEqual(len(archive.calls),1);self.assertIsNone(smtp.calls[0][0]['Cc']);self.assertIsNone(smtp.calls[0][0]['Bcc'])
   self.assertEqual(self.execute(smtp,archive)[0]['status'],'already_recorded');self.assertEqual(len(smtp.calls),1);self.assertNotIn('test-secret',self.state.read_text())
  def test_archive_failure_repaired_without_second_external_send(self):
   smtp=SMTP();archive=Archive(fail=True)

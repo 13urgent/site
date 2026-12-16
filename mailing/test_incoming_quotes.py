@@ -76,7 +76,7 @@ class IncomingTests(unittest.TestCase):
         self.assertEqual(message['In-Reply-To'], request['message_id'])
         self.assertEqual(message['Auto-Submitted'], 'auto-replied')
         self.assertEqual(message['To'], 'customer@example.net')
-        self.assertEqual(message['Cc'], incoming.agent.COPY)
+        self.assertIsNone(message['Cc']);self.assertIsNone(message['Bcc'])
         self.assertNotIn('STOP', message.get_content())
         self.assertNotIn('€', message.get_content())
 

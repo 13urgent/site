@@ -98,7 +98,6 @@ def build_message(payload, digest, date):
     mail = EmailMessage(policy=policy.SMTP)
     mail['From'] = 'CHRONOSS — 13 URGENT <' + agent.SENDER + '>'
     mail['To'] = payload['to']
-    mail['Cc'] = agent.COPY
     mail['Reply-To'] = agent.SENDER
     mail['Subject'] = payload['subject']
     mail['Date'] = date
@@ -148,7 +147,7 @@ def deliver(payload, digest, state_path, password, checkpoint, smtp_factory=None
         records[payload['request_id']] = record
         persist()
         try:
-            refused = smtp.send_message(mail, from_addr=agent.SENDER, to_addrs=list(dict.fromkeys([payload['to'], agent.COPY])))
+            refused = smtp.send_message(mail, from_addr=agent.SENDER, to_addrs=[payload['to']])
         except Exception:
             record['status'] = 'uncertain_do_not_retry'
             persist()
