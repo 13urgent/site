@@ -1470,9 +1470,14 @@
     },
     "daily2-20261218-s0-tiktok": {
       "fingerprint": "f2fc7de8aa73b74ad3c4e0b7c9148e03b9932322cf47e6f1a23161c1235a9b9c",
-      "status": "intent",
+      "status": "scheduled",
       "created_at": "2026-12-16T01:08:36.469694+00:00",
-      "due_at": "2026-12-18T09:00:00Z"
+      "due_at": "2026-12-18T09:00:00.000Z",
+      "provider_status": "scheduled",
+      "scheduling_type": "automatic",
+      "is_ai_generated": true,
+      "buffer_post_fingerprint": "e2045f9c1162486b87850bdc0cb5afed4b00f27575db54d9547719daf01173e8",
+      "updated_at": "2026-12-16T01:08:38.434221+00:00"
     }
   },
   "daily2_edits": {
