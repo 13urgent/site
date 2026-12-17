@@ -1030,7 +1030,7 @@
         "followup_due_at": "2026-12-03T17:48:35.507145+00:00",
         "followup_count": 1,
         "service_category": "mon_exploit",
-        "followup_state": "intent",
+        "followup_state": "accepted_and_archived",
         "followup_attempted_at": "2026-12-17T15:01:55.704656+00:00"
       },
       "p-65878e24f68f9a7ff8a9": {
