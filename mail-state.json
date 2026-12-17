@@ -951,8 +951,10 @@
         "recipient_fingerprint": "137cfdefeec1d0a4cc6403bb4c54be3c8d750c986daf20461fc56f9b1b676093",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:48:15.459289+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-17T15:01:55.704656+00:00"
       },
       "p-86798af6ac113b913616": {
         "status": "accepted_and_archived",
