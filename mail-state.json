@@ -1190,8 +1190,10 @@
         "recipient_fingerprint": "dc63dfa1fa0d280c71608efa01d016b0355e1599c785a4edb13f79ca50b2bd09",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:49:29.444632+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-22T15:49:27.740607+00:00"
       },
       "p-033245803954097bfac2": {
         "status": "accepted_and_archived",
