@@ -1340,7 +1340,7 @@
         "followup_due_at": "2026-12-21T09:27:10.793870+00:00",
         "followup_count": 1,
         "service_category": "urgent",
-        "followup_state": "intent",
+        "followup_state": "accepted_and_archived",
         "followup_attempted_at": "2026-12-22T15:49:27.740607+00:00"
       },
       "p-c0eaf188552f0455307f": {
