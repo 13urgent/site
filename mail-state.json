@@ -1213,8 +1213,10 @@
         "recipient_fingerprint": "033245803954097bfac2734cefe2dcbeb7ec8f3c7038f65c3d3e692738e7ea3c",
         "followup_allowed": true,
         "followup_due_at": "2026-12-03T17:49:36.334335+00:00",
-        "followup_count": 0,
-        "service_category": "urgent"
+        "followup_count": 1,
+        "service_category": "urgent",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-22T15:49:27.740607+00:00"
       },
       "p-b1d251e76ea2f23c161a": {
         "status": "accepted_and_archived",
