@@ -1908,6 +1908,12 @@
       "is_ai_generated": true,
       "buffer_post_fingerprint": "2279ae78103f8d15b3005746b3f3c3894ebce47efef01facb64174793e6d2a6d",
       "updated_at": "2026-12-24T12:25:20.793281+00:00"
+    },
+    "daily2-20261227-s1-linkedin": {
+      "fingerprint": "d0f5f94ff64987c666d75b1d33c45c688081894fc50fc9dff84fb0910d68478c",
+      "status": "intent",
+      "created_at": "2026-12-24T12:25:22.249907+00:00",
+      "due_at": "2026-12-27T16:00:00Z"
     }
   },
   "daily2_edits": {
