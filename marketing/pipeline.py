@@ -166,6 +166,8 @@ def legacy_main():
     parser.add_argument('--scheduled',action='store_true')
     args=parser.parse_args()
     settings=config()
+    if args.mode=='preview' and settings.get('daily_v2',{}).get('mazik_audio_manifest'):
+        raise Failure('legacy_old_music_disabled_use_daily2')
     now=datetime.now(PARIS)
     if args.scheduled and not scheduled_window_open(now):
         write_summary({'status':'outside_Paris_daily_window','sent_posts':0});return 0
@@ -209,6 +211,7 @@ def legacy_main():
     # Reconcile identical IDs through the publisher, including quarantined
     # intents. A retry must never re-render or overwrite an already used video.
     if not all(post['id'] in recorded for post in plan['posts']):
+        if settings.get('daily_v2',{}).get('mazik_audio_manifest'):raise Failure('legacy_old_music_disabled_use_daily2')
         target=media/settings['media_prefix']/day.isoformat()/f'13urgent-{topic["id"]}-{day:%Y%m%d}.mp4'
         if target.exists():
             verify_public_media(url)

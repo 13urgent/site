@@ -7,6 +7,7 @@ import hashlib,json,os,re,shutil,subprocess
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import pipeline
+import mazik_audio as ma
 from cadence_v2_api import Client,P,hashed,moment,same_time,desired
 
 ROOT=Path(__file__).resolve().parent
@@ -81,21 +82,52 @@ def push_media(media):
         pipeline.git(media,'fetch','origin','refs/heads/'+branch+':refs/remotes/origin/'+branch)
         pipeline.git(media,'rebase','origin/'+branch)
 
+def media_target(day,slot,topic,config,media):
+    url=media_url(day,slot,topic,config)
+    relative=Path(config['daily_v2']['media_prefix'])/day.isoformat()/url.rsplit('/',1)[-1]
+    return relative,Path(media)/relative
+
+
+def legacy_queue_guard(posts,state,manifest):
+    # Existing queued IDs/fingerprints remain unchanged, but never create old-music posts.
+    for post in posts:
+        if moment(post['due_at']).astimezone(PARIS).date()>=ma.cutover(manifest):continue
+        record=state['posts'].get(post['id'])
+        if not record or record.get('fingerprint')!=fingerprint(post) or record.get('status') not in ('scheduled','sent'):
+            raise P.SafeFailure('daily2_old_slot_requires_review_no_new_old_music')
+
+
+def approved_mazik_guard(day,slot,topic,config,media,manifest):
+    relative,target=media_target(day,slot,topic,config,media)
+    if day<ma.cutover(manifest):
+        if not target.is_file():raise P.SafeFailure('daily2_old_media_missing_no_old_music_render')
+        return relative,target,False
+    plan=ma.spec_for(manifest,day,slot,topic)
+    # Verify source assets even when the new-path media is already present.
+    ma.verified_inputs(media,plan)
+    if target.exists():
+        ma.verify_existing(target,target.with_suffix('.manifest.json'),plan)
+        return relative,target,False
+    if plan['preseed']:raise P.SafeFailure('daily2_approved_preseed_missing')
+    return relative,target,True
+
+
 def prepare_media(keys,media,topics,config):
     renderer=pipeline.load_module('daily2_renderer',ROOT/'render_rotation.py')
-    os.environ.setdefault('MARKETING_MEDIA_CACHE',str(pipeline.REPO/'.runtime/approved-sources'))
     os.environ.setdefault('MARKETING_FONT_DIR',str(ROOT/'video/assets/fonts'))
-    os.environ['MARKETING_MUSIC_URL']=config['daily_v2']['music_url']
+    manifest_config=ma.load(config)
     written=[]
+    # Validate all existing assets and source approvals before rendering any slot.
+    planned=[]
     for day,slot in sorted(set(keys)):
-        topic=topic_for(day,slot,topics,config);url=media_url(day,slot,topic,config)
-        relative=Path(config['daily_v2']['media_prefix'])/day.isoformat()/url.rsplit('/',1)[-1]
-        target=media/relative
-        if target.exists():continue  # Immutable media, never overwrite a used URL.
+        topic=topic_for(day,slot,topics,config)
+        relative,target,create=approved_mazik_guard(day,slot,topic,config,media,manifest_config)
+        if create:planned.append((day,slot,topic,relative,target))
+    for day,slot,topic,relative,target in planned:
         out=pipeline.REPO/'.runtime/output'/(day.isoformat()+'-s'+str(slot))
-        rendered=renderer.render(topic,day,slot,out)
-        manifest=json.loads(Path(rendered['manifest']).read_text())
-        if not manifest.get('voice',{}).get('present') or not manifest.get('music',{}).get('ducked_under_speech') or manifest.get('audio_metrics',{}).get('mean_db',-100)<-35:raise P.SafeFailure('daily2_voice_and_music_not_verified')
+        rendered=renderer.render(topic,day,slot,out,media=media,mazik_manifest=manifest_config)
+        ma.verify_existing(Path(rendered['video']),Path(rendered['manifest']),ma.spec_for(manifest_config,day,slot,topic))
+        if target.exists():raise P.SafeFailure('daily2_media_immutable_conflict')
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(rendered['video'],target)
         base=target.with_suffix('');shutil.copyfile(rendered['manifest'],str(base)+'.manifest.json');shutil.copyfile(rendered['cover'],str(base)+'.jpg')
         written.append(relative)
@@ -190,14 +222,29 @@ def reconcile(client,state_path):
 def safe_slots(posts):
     return [{'id':p['id'],'service':p['service'],'due_at':p['due_at'],'topic':'mon_exploit' if '/mon-exploit.html' in p['text'] else 'chronoss' if '/demander-un-devis.html' in p['text'] else '13_urgent'} for p in posts]
 
+def preview_media(config,requested=None):
+    if requested:return Path(requested)
+    path=pipeline.REPO/'.runtime/media'
+    if not path.exists():
+        path.parent.mkdir(exist_ok=True)
+        branch=config['media_branch']
+        pipeline.git(pipeline.REPO,'fetch','--depth=1','origin','refs/heads/'+branch+':refs/remotes/origin/'+branch)
+        pipeline.git(pipeline.REPO,'worktree','add','--detach',str(path),'origin/'+branch)
+    return path
+
+
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['probe','verify','publish','migrate','preview'],default='probe');parser.add_argument('--date');parser.add_argument('--scheduled',action='store_true');args=parser.parse_args()
-    config=settings();topics=catalogue();now=datetime.now(timezone.utc);start=date.fromisoformat(config['daily_v2']['starts_on']);begin=max(start,date.fromisoformat(args.date) if args.date else now.astimezone(PARIS).date())
+    parser=argparse.ArgumentParser();parser.add_argument('--mode',choices=['probe','verify','publish','migrate','preview'],default='probe');parser.add_argument('--date');parser.add_argument('--scheduled',action='store_true');parser.add_argument('--media-dir');args=parser.parse_args()
+    config=settings();topics=catalogue();manifest_config=ma.load(config);now=datetime.now(timezone.utc);start=date.fromisoformat(config['daily_v2']['starts_on']);begin=max(start,date.fromisoformat(args.date) if args.date else now.astimezone(PARIS).date())
     posts=horizon(begin,config['daily_v2']['rolling_days'],topics,config,now)
     if args.mode=='preview':
         renderer=pipeline.load_module('daily2_preview_renderer',ROOT/'render_rotation.py')
-        for slot in (0,1):renderer.render(topic_for(begin,slot,topics,config),begin,slot,pipeline.REPO/'.runtime/output'/(begin.isoformat()+'-s'+str(slot)))
-        pipeline.write_summary({'status':'daily2_previews_created','posts_created':0,'slots':safe_slots(posts[:4])});return 0
+        media=preview_media(config,args.media_dir)
+        for slot in (0,1):
+            topic=topic_for(begin,slot,topics,config)
+            _,_,create=approved_mazik_guard(begin,slot,topic,config,media,manifest_config)
+            if create:renderer.render(topic,begin,slot,pipeline.REPO/'.runtime/output'/(begin.isoformat()+'-s'+str(slot)),media=media,mazik_manifest=manifest_config)
+        pipeline.write_summary({'status':'daily2_previews_created_or_verified','posts_created':0,'slots':safe_slots(posts[:4])});return 0
     client=Client(os.environ.get('BUFFER_API_KEY'));rows=client.scan()
     if args.mode=='probe':
         pipeline.git(pipeline.REPO,'fetch','--depth=1','origin','refs/heads/marketing-state')
@@ -209,10 +256,14 @@ def main():
     media,state_dir=pipeline.setup_runtime();state_path=state_dir/'state.json'
     if args.mode=='verify':
         counts,_=reconcile(client,state_path);pipeline.write_summary({'status':'daily2_delivery_check','counts':counts,'new_posts_created':0});return 0 if not counts['errors'] and not counts['uncertain'] else 2
+    state=json.loads(state_path.read_text())
+    if state.get('daily2_migration',{}).get('status')!='completed':
+        raise P.SafeFailure('daily2_old_migration_requires_review')
+    if args.mode=='publish':legacy_queue_guard(posts,state,manifest_config)
     keys={(date.fromisoformat(o['date']),o['slot']) for o in overrides()}
     if args.mode=='publish':keys.update((begin+timedelta(days=offset),slot) for offset in range(config['daily_v2']['rolling_days']) for slot in (0,1))
     rendered=prepare_media(keys,media,topics,config)
-    migration=migrate(client,state_path,topics,config)
+    migration={'status':'already_completed','edited':0,'recreated':0,'company_drafted':0}
     if args.mode=='migrate':
         pipeline.write_summary({'status':'daily2_old_posts_normalized','migration':migration,'new_media':rendered,'new_cadence':{'linkedin':['10:00','17:00'],'tiktok':['10:00','19:00']},'timezone':'Europe/Paris'});return 0
     counts,rows=reconcile(client,state_path);state=json.loads(state_path.read_text())
@@ -235,15 +286,23 @@ def main():
     for post in posts:
         record=latest['posts'].get(post['id'],{});row=current.get(record.get('buffer_post_fingerprint'))
         if not row or row.get('status')!='scheduled' or row.get('schedulingType')!='automatic' or not same_time(row.get('dueAt'),post['due_at']):raise P.SafeFailure('daily2_schedule_readback_failed')
-        verified.append({'id':post['id'],'service':post['service'],'provider_status':row['status'],'scheduling_type':row['schedulingType'],'due_at':row['dueAt'],'voice_and_music':True,'public_post_url':None})
+        day=moment(post['due_at']).astimezone(PARIS).date()
+        is_mazik=day>=ma.cutover(manifest_config);evidence={}
+        if is_mazik:
+            slot=int(post['id'].split('-s',1)[1][0]);topic=topic_for(day,slot,topics,config)
+            _,target=media_target(day,slot,topic,config,media)
+            plan=ma.spec_for(manifest_config,day,slot,topic)
+            m=ma.verify_existing(target,target.with_suffix('.manifest.json'),plan)
+            evidence={'mazik_track_id':plan['track_id'],'mazik_track':plan['track']['title'],'media_sha256':m['sha256'],'voice_source_sha256':plan['voice']['sha256'],'approved_preseed':bool(plan['preseed'])}
+        verified.append({'id':post['id'],'service':post['service'],'provider_status':row['status'],'scheduling_type':row['schedulingType'],'due_at':row['dueAt'],'voice_and_music':True,'mazik_music':is_mazik,'public_post_url':None,**evidence})
     first=[row for row in verified if moment(row['due_at']).astimezone(PARIS).date()==begin]
-    result={'status':'daily2_rolling_queue_confirmed' if report['ok'] else 'needs_attention','ok':report['ok'],'start_date':begin.isoformat(),'horizon_days':31,'rolling_days':4,'active_accounts':2,'posts_per_account_per_day':2,'new_posts_scheduled':sum(row.get('status')=='scheduled' for row in report['posts']),'already_recorded':sum(row.get('status')=='already_recorded' for row in report['posts']),'migration':migration,'first_day_verified_posts':first,'verified_rolling_posts':verified,'new_media':rendered,'original_music_under_approved_voice':True,'company_page_scheduling':False,'paid_generation':False}
+    result={'status':'daily2_rolling_queue_confirmed' if report['ok'] else 'needs_attention','ok':report['ok'],'start_date':begin.isoformat(),'horizon_days':31,'rolling_days':4,'active_accounts':2,'posts_per_account_per_day':2,'new_posts_scheduled':sum(row.get('status')=='scheduled' for row in report['posts']),'already_recorded':sum(row.get('status')=='already_recorded' for row in report['posts']),'migration':migration,'first_day_verified_posts':first,'verified_rolling_posts':verified,'new_media':rendered,'original_music_under_approved_voice':not any(row['mazik_music'] for row in verified),'exclusive_mazik_music_under_approved_voice':bool(verified) and all(row['mazik_music'] for row in verified),'mazik_verified_posts':sum(row['mazik_music'] for row in verified),'company_page_scheduling':False,'paid_generation':False}
     P.atomic_json(pipeline.REPO/'.runtime/daily2-result.json',result);pipeline.write_summary(result)
     return 0 if report['ok'] else 2
 
 if __name__=='__main__':
     try:raise SystemExit(main())
     except Exception as error:
-        code=str(error) if error.__class__.__name__ in ('SafeFailure','Failure') else 'daily2_step_failed'
+        code=str(error) if error.__class__.__name__ in ('SafeFailure','Failure','AudioError') else 'daily2_step_failed'
         if not re.fullmatch('[a-z0-9_]+',code):code='daily2_step_failed'
         pipeline.write_summary({'status':'blocked','error':code,'no_automatic_creation_retry_after_uncertainty':True});raise SystemExit(2)

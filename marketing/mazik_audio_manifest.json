@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "cutover": "2026-12-28",
+  "tracks": {
+    "man-hide-40": {
+      "artist": "MAZIK",
+      "title": "The Man I Hide",
+      "path": "videos/mazik/the-man-i-hide.mp4",
+      "sha256": "77f102b999d8e7c9f3ebbdd01c3fb783952180be222ca3df1b0bda1b329c8d71",
+      "source_duration_seconds": 174.01,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-24: approved existing track for future advertisements; no standalone track upload"
+    }
+  },
+  "rotation": [
+    "man-hide-40"
+  ],
+  "narration": {
+    "urgent": {
+      "path": "videos/linkedin-20261031/13urgent-linkedin-avec-voix.mp4",
+      "sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+      "language": "fr",
+      "clean_voice_verified": true,
+      "evidence": "2026-12-24: existing French narration verified; mono AAC, 49 digital-silence 0.1s windows <= -100dB, active mean -15.4dB"
+    },
+    "mon_exploit": {
+      "path": "videos/monexploit-20261123/13urgent-monexploit-voix-corrigee-20s.mp4",
+      "sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+      "language": "fr",
+      "clean_voice_verified": true,
+      "evidence": "2026-12-24: existing French narration verified and approved preview; mono AAC, 120 digital-silence 0.1s windows <= -100dB, active mean -15.3dB"
+    },
+    "chronoss": {
+      "path": "videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4",
+      "sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+      "language": "fr",
+      "clean_voice_verified": true,
+      "evidence": "2026-12-24: existing French narration verified; mono AAC, 57 digital-silence 0.1s windows <= -100dB, active mean -16.3dB"
+    }
+  },
+  "preseed": {
+    "2026-12-28/s1": {
+      "topic_id": "rotation-02-mon-exploit",
+      "sha256": "753119e16e56a94dcd13bd22c0d8a33dc6fd43a20567217baf1eb229b8187685",
+      "manifest_sha256": "0c5579fbd22afd90854e207de494869e15c84fbf936249531b7a360ec4c0904b",
+      "owner_approval": "2026-12-24: approved private Mon Exploit preview",
+      "track_id": "man-hide-40"
+    }
+  }
+}

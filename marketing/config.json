@@ -47,7 +47,7 @@
   "media_prefix": "videos/quotidien",
   "state_branch": "marketing-state",
   "channel_matching": "Exact normalized names and service; reject ambiguous channels",
-  "music": "Original instrumental; no verified trending commercial track",
+  "music": "Owner-approved MAZIK soundtrack only for new daily_v2 slots; verified existing French narration",
   "dm_automation": false,
   "catalogue_prepared_on": "2026-11-06",
   "publication_holds": {},
@@ -82,10 +82,10 @@
     "buffer_free_limit_per_channel": 10,
     "media_prefix": "videos/daily2",
     "asset_revision": "voice-music-v2-20261126",
-    "music_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/rotation-20261127/original-background.wav",
     "voice_required": true,
     "music_required": true,
     "paid_generation": false,
-    "company_page_scheduling": false
+    "company_page_scheduling": false,
+    "mazik_audio_manifest": "mazik_audio_manifest.json"
   }
 }

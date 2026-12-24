@@ -122,4 +122,124 @@ class Tests(unittest.TestCase):
             with self.assertRaisesRegex(m.P.SafeFailure,'cadence_pending_scan_incomplete'):client.scan()
         self.assertEqual(len(calls),5)
 
+
+class MazikGateTests(unittest.TestCase):
+    def setUp(self):
+        import mazik_audio as ma
+        self.ma=ma;self.cfg=m.settings();self.manifest=ma.load(self.cfg);self.topics=m.catalogue()
+
+    def topic(self,day,slot):return m.topic_for(day,slot,self.topics,self.cfg)
+
+    def test_selects_approved_track_by_date_slot_and_french_voice(self):
+        day=date(2026,12,28)
+        a=self.ma.spec_for(self.manifest,day,0,self.topic(day,0))
+        b=self.ma.spec_for(self.manifest,day,1,self.topic(day,1))
+        self.assertEqual(a['track_id'],'man-hide-40');self.assertEqual(a['track']['excerpt_start_seconds'],40)
+        self.assertEqual(a['voice']['language'],'fr')
+        self.assertEqual(b['preseed']['sha256'],'753119e16e56a94dcd13bd22c0d8a33dc6fd43a20567217baf1eb229b8187685')
+        self.assertTrue(b['voice']['clean_voice_verified'])
+        old=copy.deepcopy(self.manifest)
+        old['rotation']=['man-hide-40','alternate-approved']
+        old['tracks']['alternate-approved']={**old['tracks']['man-hide-40'],'title':'Synthetic manifest fixture'}
+        # The approved preseed is pinned to the original track, and can never be silently swapped.
+        with self.assertRaisesRegex(self.ma.AudioError,'preseed_not_approved'):
+            self.ma.spec_for(old,day,1,self.topic(day,1))
+        day=date(2026,12,29)
+        self.assertEqual(self.ma.spec_for(old,day,1,self.topic(day,1))['track_id'],'alternate-approved')
+
+    def test_rejects_old_music_new_creation_and_unverified_voices(self):
+        old=date(2026,12,27)
+        with self.assertRaisesRegex(self.ma.AudioError,'before_cutover'):
+            self.ma.spec_for(self.manifest,old,0,self.topic(old,0))
+        day=date(2026,12,28);topic=self.topic(day,0)
+        data=copy.deepcopy(self.manifest);data['narration'][topic['service']]['clean_voice_verified']=False
+        with self.assertRaisesRegex(self.ma.AudioError,'clean_french_narration_required'):
+            self.ma.spec_for(data,day,0,topic)
+        data=copy.deepcopy(self.manifest);data['tracks']['man-hide-40']['artist']='Other'
+        with self.assertRaisesRegex(self.ma.AudioError,'track_not_authorized'):
+            self.ma.spec_for(data,day,0,topic)
+        with self.assertRaisesRegex(self.ma.AudioError,'manifest_required'):self.ma.load({'daily_v2':{}})
+
+    def test_legacy_urls_and_pending_fingerprints_are_not_changed(self):
+        old=date(2026,12,27);topic=self.topic(old,0)
+        plan=m.entry(old,0,'linkedin',self.topics,self.cfg)
+        self.assertEqual(plan['video_url'],'https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/daily2/2026-12-27/voice-music-v2-20261126-'+topic['id']+'-s0.mp4')
+        with self.assertRaisesRegex(m.P.SafeFailure,'old_slot_requires_review'):
+            m.legacy_queue_guard([plan],{'posts':{}},self.manifest)
+        state={'posts':{plan['id']:{'status':'scheduled','fingerprint':m.fingerprint(plan)}}}
+        before=json.dumps(state,sort_keys=True)
+        m.legacy_queue_guard([plan],state,self.manifest)
+        self.assertEqual(json.dumps(state,sort_keys=True),before)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(m.P.SafeFailure,'old_media_missing'):
+                m.approved_mazik_guard(old,0,topic,self.cfg,Path(tmp),self.manifest)
+            _,p=m.media_target(old,0,topic,self.cfg,Path(tmp));p.parent.mkdir(parents=True)
+            p.write_bytes(b'old immutable media')
+            _,checked,create=m.approved_mazik_guard(old,0,topic,self.cfg,Path(tmp),self.manifest)
+            self.assertFalse(create);self.assertEqual(checked.read_bytes(),b'old immutable media')
+
+    def test_missing_corrupt_or_unowned_assets_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'original-background.wav').write_bytes(b'old fallback')
+            day=date(2026,12,28);plan=self.ma.spec_for(self.manifest,day,0,self.topic(day,0))
+            with self.assertRaisesRegex(self.ma.AudioError,'asset_integrity_failed'):
+                self.ma.verified_inputs(root,plan)
+            wrong={**plan['track'],'path':'videos/mazik/../wrong.mp4'}
+            with self.assertRaisesRegex(self.ma.AudioError,'path_invalid'):
+                self.ma.local_asset(root,wrong)
+            p=root/plan['track']['path'];p.parent.mkdir(parents=True);p.write_bytes(b'wrong')
+            with self.assertRaisesRegex(self.ma.AudioError,'asset_integrity_failed'):
+                self.ma.local_asset(root,plan['track'])
+
+    def test_preseed_is_exactly_immutable_or_missing_blocks(self):
+        day=date(2026,12,28);topic=self.topic(day,1);plan=self.ma.spec_for(self.manifest,day,1,topic)
+        with tempfile.TemporaryDirectory() as tmp,patch.object(self.ma,'verified_inputs'):
+            root=Path(tmp)
+            with self.assertRaisesRegex(m.P.SafeFailure,'approved_preseed_missing'):
+                m.approved_mazik_guard(day,1,topic,self.cfg,root,self.manifest)
+            _,target=m.media_target(day,1,topic,self.cfg,root);target.parent.mkdir(parents=True);target.write_bytes(b'bad preseed')
+            with self.assertRaisesRegex(self.ma.AudioError,'existing_media_proof_missing'):
+                m.approved_mazik_guard(day,1,topic,self.cfg,root,self.manifest)
+            with patch.object(self.ma,'verify_existing',side_effect=self.ma.AudioError('mazik_preseed_hash_mismatch')):
+                with self.assertRaisesRegex(self.ma.AudioError,'preseed_hash_mismatch'):
+                    m.approved_mazik_guard(day,1,topic,self.cfg,root,self.manifest)
+            self.assertEqual(target.read_bytes(),b'bad preseed')
+
+    def test_mix_math_keeps_speech_above_approved_bed_and_requires_silence(self):
+        import array
+        duration=5;n=self.ma.SAMPLE_RATE*duration
+        # Pure numeric fixture, not speech or music generation. Mock all media decoding.
+        voice=array.array('f',(0.22 if i%2 else -.22 for i in range(2*n)))
+        for start,end in ((0,48000),(2*48000,3*48000),(4*48000,5*48000)):
+            voice[start*2:end*2]=array.array('f',[0.]*(2*(end-start)))
+        music=array.array('f',(.1 if (i//7)%2 else -.1 for i in range(2*n)))
+        with tempfile.TemporaryDirectory() as tmp,patch.object(self.ma,'decode',side_effect=[voice,music]):
+            p=Path(tmp)/'test-numerical-fixture.wav'
+            result=self.ma.mix_existing(None,None,duration,40,p)
+            self.assertGreaterEqual(result['speech_active_rms_db']-result['music_under_speech_rms_db'],8)
+            self.assertGreaterEqual(result['active_voice_mix_correlation'],.90)
+            self.assertTrue(result['source_audio_only_verified'])
+        with tempfile.TemporaryDirectory() as tmp,patch.object(self.ma,'decode',side_effect=[music,music]):
+            with self.assertRaisesRegex(self.ma.AudioError,'clean_voice_silence_not_verified'):
+                self.ma.mix_existing(None,None,duration,40,Path(tmp)/'out.wav')
+
+    def test_speech_gate_does_not_penalize_music_in_narration_gaps(self):
+        import array,render_rotation as rr
+        # Numeric decimated-signal fixture: active samples match perfectly, only quiet gaps differ.
+        original=array.array('f',(.22 if i%2 else -.22 for i in range(8000)))
+        original.extend([0.]*24000)
+        mixed=array.array('f',original[:8000]);mixed.extend([.2]*24000)
+        with patch.object(rr.subprocess,'check_output',side_effect=[original.tobytes(),mixed.tobytes()]):
+            whole=rr.voice_correlation(None,None)
+        with patch.object(rr.subprocess,'check_output',side_effect=[original.tobytes(),mixed.tobytes()]):
+            active=rr.voice_correlation(None,None,active_only=True)
+        self.assertLess(whole,.65);self.assertGreater(active,.95)
+
+    def test_renderer_rejects_missing_mazik_manifest_before_media_access(self):
+        import render_rotation as rr
+        with tempfile.TemporaryDirectory() as tmp,patch.object(rr,'source_for',side_effect=AssertionError('legacy source accessed')),patch.object(rr,'fetch',side_effect=AssertionError('legacy fetch invoked')):
+            with self.assertRaisesRegex(self.ma.AudioError,'manifest_and_local_media_required'):
+                rr.render(self.topic(date(2026,12,28),0),date(2026,12,28),0,Path(tmp))
+
+
 if __name__=='__main__':unittest.main()

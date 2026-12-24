@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.parse import urlsplit
 from PIL import Image,ImageDraw,ImageFont
+import mazik_audio as ma
 
 ROOT=Path(__file__).resolve().parent
 SOURCES={
@@ -45,8 +46,6 @@ def owner_footage(topic,cache):
     finally:
         if part.exists():part.unlink()
 
-MUSIC_LOCAL=Path('/workspace/13urgent-activation-marketing-20261106/video/example/musique-originale.wav')
-MUSIC_URL='https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/rotation-20261127/original-background.wav'
 PALETTES=[('#0c1825','#172c3d','#ed263d','#ffffff','#c1d1dd'),('#f3f0e9','#ffffff','#c51b32','#132c3e','#405a69'),('#102d32','#1b4245','#f4c45c','#ffffff','#c0d9d8'),('#202139','#323450','#f6788b','#ffffff','#cdd0eb')]
 
 def fonts():
@@ -87,7 +86,7 @@ def audio_metrics(video):
 def probe(video):return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(video)]))
 
 
-def voice_correlation(source,mixed):
+def voice_correlation(source,mixed,active_only=False):
     """Verify the approved speech signal survives; music-only cannot pass.
 
     Allow a small codec/limiter delay, independently of absolute loudness.
@@ -99,6 +98,13 @@ def voice_correlation(source,mixed):
         if __import__('sys').byteorder!='little':values.byteswap()
         return list(values)[::4]
     original,result=pcm(source),pcm(mixed)
+    # Music is intentionally audible during spoken gaps. For the speech gate,
+    # compare only windows where the verified clean narration is active.
+    mask=None
+    if active_only:
+        blocks=[ma.rms(original[i:i+20])>10**(-38/20) for i in range(0,len(original),20)]
+        if sum(blocks)<10:return 0.0
+        mask=[active for active in blocks for _ in range(20)][:len(original)]
     # Search ±10ms at the decimated 2kHz sample rate.
     best=0.0
     for lag in range(-20,21):
@@ -106,6 +112,7 @@ def voice_correlation(source,mixed):
         if length<100:continue
         xx=yy=xy=0.0
         for i in range(length):
+            if mask is not None and not mask[a+i]:continue
             x,y=original[a+i],result[b+i];xx+=x*x;yy+=y*y;xy+=x*y
         if xx and yy:best=max(best,xy/math.sqrt(xx*yy))
     return round(best,5)
@@ -199,16 +206,18 @@ def render(topic,day,slot,outputdir,**kwargs):
     if isinstance(day,str):day=date.fromisoformat(day)
     output=Path(outputdir);output.mkdir(parents=True,exist_ok=True)
     if topic.get('service') not in SOURCES or not topic.get('cta_url','').startswith('https://13urgent.fr/'):raise ValueError('topic_not_authorized')
-    cache=Path(os.environ.get('MARKETING_MEDIA_CACHE',str(output.parent/'approved-sources')))
-    source=source_for(topic['service'],cache)
-    footage=owner_footage(topic,cache)
-    music=MUSIC_LOCAL if MUSIC_LOCAL.exists() else fetch(os.environ.get('MARKETING_MUSIC_URL',MUSIC_URL),cache/'original-background.wav')
-    info=probe(source);duration=float(info['format']['duration']);visual_info=probe(footage)if footage else info;video_stream=next(s for s in visual_info['streams'] if s['codec_type']=='video')
+    media=kwargs.get('media')
+    manifest_config=kwargs.get('mazik_manifest')
+    if media is None or manifest_config is None:raise ma.AudioError('mazik_manifest_and_local_media_required')
+    plan=ma.spec_for(manifest_config,day,slot,topic)
+    if plan['preseed']:raise ma.AudioError('mazik_preseed_must_not_be_rendered')
+    source,music,duration=ma.verified_inputs(media,plan)
+    footage=None
+    if topic.get('visual_footage')=='owner-actions-20261216':
+        if topic.get('service')not in ('urgent','mon_exploit'):raise ma.AudioError('owner_footage_service_invalid')
+        footage=ma.local_asset(media,{'path':'videos/owner-actions-20261216/driver-actions.mp4','sha256':OWNER_FOOTAGE['sha256']})
+    info=probe(source);visual_info=probe(footage)if footage else info;video_stream=next(s for s in visual_info['streams'] if s['codec_type']=='video')
     if footage and not 5<=duration<=30.05:raise RuntimeError('owner_footage_voice_duration_unsupported')
-    audio_stream=next((s for s in info['streams'] if s['codec_type']=='audio'),None)
-    if not audio_stream:raise RuntimeError('approved_voice_missing')
-    source_metrics=audio_metrics(source)
-    if source_metrics['mean_db'] < -45:raise RuntimeError('approved_voice_silent')
     bg,panel,accent,white,muted=PALETTES[int(topic.get('palette',0))%4]
     style=int(topic.get('visual_style',0))%4
     canvas=Image.new('RGB',(720,1280),bg);draw=ImageDraw.Draw(canvas)
@@ -238,33 +247,37 @@ def render(topic,day,slot,outputdir,**kwargs):
     scenes=[output/'business-panel-1.png',output/'business-panel-2.png']
     business_kinds=[business_panel(topic,pane,PALETTES[int(topic.get('palette',0))%4],i,path) for i,path in enumerate(scenes)]
     target=output/f'{topic["id"]}-{day:%Y%m%d}-s{slot}.mp4'
-    afade=max(0,duration-1.2)
     s1=duration*.26;e1=s1+3.3;s2=duration*.60;e2=min(duration-1,s2+3.5)
     filters=(f'[0:v]scale={vw}:{vh},fps=24,setsar=1[master];[1:v][master]overlay={x}:{y}:shortest=1[base];'
              f"[base][3:v]overlay=x='max(0,720-(t-{s1})*1440)':y=0:enable='between(t,{s1},{e1})'[step1];"
-             f"[step1][4:v]overlay=x='min(0,-720+(t-{s2})*1440)':y=0:enable='between(t,{s2},{e2})',fps=24,format=yuv420p[v];"
-             '[0:a]aresample=48000,loudnorm=I=-16:TP=-2:LRA=7,asplit=2[voice][side];'
-             f'[2:a]aresample=48000,volume=0.22,afade=t=in:d=0.6,afade=t=out:st={afade}:d=1.2[bed];'
-             '[bed][side]sidechaincompress=threshold=0.10:ratio=3:attack=20:release=300[ducked];'
-             '[voice][ducked]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[a]')
-    inputs=['ffmpeg','-v','error','-y','-i',str(source),'-loop','1','-i',str(overlay),'-stream_loop','-1','-i',str(music),'-loop','1','-i',str(scenes[0]),'-loop','1','-i',str(scenes[1])]
+             f"[step1][4:v]overlay=x='min(0,-720+(t-{s2})*1440)':y=0:enable='between(t,{s2},{e2})',fps=24,format=yuv420p[v];")
+    # Only the verified existing French narration + selected MAZIK mix is mapped.
+    # No audio stream from original visual master or footage reaches the graph.
+    audio_filter='[2:a]loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]'
+    filters+=audio_filter
+    mix=output/'verified-mix.wav'
+    inputs=['ffmpeg','-v','error','-y','-i',str(source),'-loop','1','-i',str(overlay),'-i',str(mix),'-loop','1','-i',str(scenes[0]),'-loop','1','-i',str(scenes[1])]
     if footage:
         inputs+=['-i',str(footage)]
         a=duration*.30;b=duration*.30;c=duration-a-b
         visual=(f'[5:v]split=3[f0][f1][f2];[f0]trim=start=0.25:duration={a},setpts=PTS-STARTPTS[t0];'
                 f'[f1]trim=start=11.5:duration={b},setpts=PTS-STARTPTS[t1];[f2]trim=start=23:duration={c},setpts=PTS-STARTPTS[t2];'
                 f'[t0][t1][t2]concat=n=3:v=1:a=0,scale={vw}:{vh},fps=24,setsar=1[master];[1:v][master]overlay={x}:{y}:shortest=1,fps=24,format=yuv420p[v];')
-        # Preserve the reviewed narration and speech-ducked original music exactly.
-        filters=visual+filters[filters.index('[0:a]'):]
+        filters=visual+audio_filter
         business_kinds=[]
-    subprocess.run(inputs+['-filter_complex_threads','1','-filter_complex',filters,'-map','[v]','-map','[a]','-t',str(duration),'-c:v','libx264','-preset','veryfast','-crf','23','-threads','2','-c:a','aac','-b:a','128k','-ar','48000','-ac','2','-movflags','+faststart',str(target)],check=True)
-    result=probe(target);vs=next(s for s in result['streams'] if s['codec_type']=='video');audio=next((s for s in result['streams'] if s['codec_type']=='audio'),None)
-    measured=audio_metrics(target)
-    if (vs['width'],vs['height'],vs['codec_name'])!=(720,1280,'h264') or not audio or audio['codec_name']!='aac' or measured['mean_db'] < -35 or abs(float(result['format']['duration'])-duration)>.15:raise RuntimeError('render_verification_failed')
-    correlation=voice_correlation(source,target)
-    if correlation<0.65:raise RuntimeError('approved_voice_not_preserved_in_mix')
+    try:
+        mix_metrics=ma.mix_existing(source,music,duration,plan['track']['excerpt_start_seconds'],mix)
+        subprocess.run(inputs+['-filter_complex_threads','1','-filter_complex',filters,'-map','[v]','-map','[a]','-t',str(duration),'-c:v','libx264','-preset','veryfast','-crf','23','-threads','2','-c:a','aac','-b:a','128k','-ar','48000','-ac','2','-movflags','+faststart',str(target)],check=True)
+        result=probe(target);vs=next(s for s in result['streams'] if s['codec_type']=='video');audio=next((s for s in result['streams'] if s['codec_type']=='audio'),None)
+        measured=audio_metrics(target)
+        if (vs['width'],vs['height'],vs['codec_name'])!=(720,1280,'h264') or not audio or audio['codec_name']!='aac' or measured['mean_db'] < -35 or measured['peak_db']>-.1 or abs(float(result['format']['duration'])-duration)>.15:raise ma.AudioError('mazik_render_verification_failed')
+        correlation=voice_correlation(source,target,active_only=True)
+        measured['correlation_to_expected_mix']=round(voice_correlation(mix,target),6)
+        if correlation<.85 or measured['correlation_to_expected_mix']<.85:raise ma.AudioError('mazik_audio_not_preserved_in_mix')
+    finally:
+        if mix.exists():mix.unlink()
     cover=output/'cover.jpg';subprocess.run(['ffmpeg','-v','error','-y','-ss','1','-i',str(target),'-frames:v','1',str(cover)],check=True)
-    manifest={'schema_version':2,'topic_id':topic['id'],'service':topic['service'],'editorial_date':day.isoformat(),'slot':slot,'video_file':target.name,'duration_seconds':duration,'width':720,'height':1280,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'voice':{'present':True,'source_url':SOURCES[topic['service']]['url'],'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'source_metrics':source_metrics,'content_and_tempo_preserved':True,'correlation_to_approved_source':correlation,'new_voice_generation':False},'music':{'kind':'previously_approved_original_instrumental','url':MUSIC_URL,'volume_factor_before_ducking':0.22,'ducked_under_speech':True,'paid_music':False,'verified_trend':False},'audio_metrics':measured,'visual_style':style,'business_diagrams':business_kinds,'animated_business_panels':True,'palette':topic.get('palette',0),'cta_url':topic['cta_url'],'client_data':False,'ai_disclosure_required':True,'publication_status':'not_published','limitations':['Prepared editorial rotation, not autonomous live trend research.','Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook.']}
+    manifest={'schema_version':2,'topic_id':topic['id'],'service':topic['service'],'editorial_date':day.isoformat(),'slot':slot,'video_file':target.name,'duration_seconds':duration,'width':720,'height':1280,'sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'voice':{'present':True,'source_url':ma.PUBLIC_ROOT+plan['voice']['path'],'source_sha256':plan['voice']['sha256'],'language':'fr','clean_voice_evidence':plan['voice']['evidence'],'source_silence_gaps_verified':True,'content_and_tempo_preserved':True,'correlation_to_approved_source_active_speech':correlation,'new_voice_generation':False},'music':{'kind':'owner_approved_MAZIK_existing_track','artist':'MAZIK','track_id':plan['track_id'],'track':plan['track']['title'],'source_url':ma.PUBLIC_ROOT+plan['track']['path'],'source_sha256':plan['track']['sha256'],'excerpt_start_seconds':plan['track']['excerpt_start_seconds'],'only_music_source':True,'ducked_under_speech':True,'paid_music':False,'verified_trend':False},'mazik_mix':mix_metrics,'audio_metrics':measured,'visual_style':style,'business_diagrams':business_kinds,'animated_business_panels':True,'palette':topic.get('palette',0),'cta_url':topic['cta_url'],'client_data':False,'ai_disclosure_required':True,'publication_status':'not_published','limitations':['Prepared editorial rotation, not autonomous live trend research.','Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook.']}
     if footage:
         manifest['visual_footage']={**OWNER_FOOTAGE,'owner_authorized_on':'2026-12-16','actual_subject_motion':True,'kling_watermark_preserved':True}
         manifest['animated_business_panels']=False
@@ -274,6 +287,6 @@ def render(topic,day,slot,outputdir,**kwargs):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--catalogue',type=Path,default=ROOT/'rotation_catalogue.json');parser.add_argument('--index',type=int,default=0);parser.add_argument('--date',required=True);parser.add_argument('--slot',type=int,default=0);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--catalogue',type=Path,default=ROOT/'rotation_catalogue.json');parser.add_argument('--index',type=int,default=0);parser.add_argument('--date',required=True);parser.add_argument('--slot',type=int,default=0);parser.add_argument('--output',type=Path,required=True);parser.add_argument('--media-dir',type=Path,required=True);args=parser.parse_args()
     topic=json.loads(args.catalogue.read_text())['topics'][args.index]
-    print(json.dumps(render(topic,args.date,args.slot,args.output),ensure_ascii=False))
+    print(json.dumps(render(topic,args.date,args.slot,args.output,media=args.media_dir,mazik_manifest=ma.load(json.loads((ROOT/'config.json').read_text()))),ensure_ascii=False))
