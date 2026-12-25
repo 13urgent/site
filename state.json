@@ -1779,47 +1779,51 @@
     },
     "daily2-20261224-s1-linkedin": {
       "fingerprint": "8b91195941dbc1b97407a287a6599d6ae092845eade7a486686f798c6b140f14",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-21T12:56:45.789550+00:00",
       "due_at": "2026-12-24T16:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": null,
       "buffer_post_fingerprint": "bcd52629bfee22d1472ddb59087f2d9a9563f30498d58368720d218a3c33426f",
-      "updated_at": "2026-12-21T12:56:47.571837+00:00"
+      "updated_at": "2026-12-21T12:56:47.571837+00:00",
+      "sent_at": "2026-12-24T16:05:04.842Z"
     },
     "daily2-20261224-s1-tiktok": {
       "fingerprint": "c56dc66550f12afdf79c2b44d8bf4d2159bfcf537a646cd9569265bf56300b37",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-21T12:56:48.731056+00:00",
       "due_at": "2026-12-24T18:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": true,
       "buffer_post_fingerprint": "33bb394e89a20f842d7cb60b557968fc4a6044eb6729adba6366f68218c30368",
-      "updated_at": "2026-12-21T12:56:50.294896+00:00"
+      "updated_at": "2026-12-21T12:56:50.294896+00:00",
+      "sent_at": "2026-12-24T18:06:30.188Z"
     },
     "daily2-20261225-s0-linkedin": {
       "fingerprint": "689d87f97bef50ccd1d8a94223bd105a302b0bb54ec46ef0d1535d9bdd0efbdc",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-22T12:40:02.175125+00:00",
       "due_at": "2026-12-25T09:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": null,
       "buffer_post_fingerprint": "d934f320501620d284942b15f9f304651ab05891bc75d3343c61bccea6695e15",
-      "updated_at": "2026-12-22T12:40:04.136129+00:00"
+      "updated_at": "2026-12-22T12:40:04.136129+00:00",
+      "sent_at": "2026-12-25T09:03:38.977Z"
     },
     "daily2-20261225-s0-tiktok": {
       "fingerprint": "14d1eb21a7796d5c03401e4268d304f4ca3750ae2b5ca839d12286590f24f17d",
-      "status": "scheduled",
+      "status": "sent",
       "created_at": "2026-12-22T12:40:05.313041+00:00",
       "due_at": "2026-12-25T09:00:00.000Z",
-      "provider_status": "scheduled",
+      "provider_status": "sent",
       "scheduling_type": "automatic",
       "is_ai_generated": true,
       "buffer_post_fingerprint": "ad96536e6d8de3d47aabd05140030ecf568bfba9da26110d3eb447f28bbb3599",
-      "updated_at": "2026-12-22T12:40:07.382557+00:00"
+      "updated_at": "2026-12-22T12:40:07.382557+00:00",
+      "sent_at": "2026-12-25T09:04:25.034Z"
     },
     "daily2-20261225-s1-linkedin": {
       "fingerprint": "ca34ed6d4a6d1adf10b3e4dda96579360eda820093e8ac5874d59602dd3d7827",
