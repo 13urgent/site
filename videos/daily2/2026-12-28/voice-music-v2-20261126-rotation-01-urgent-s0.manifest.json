@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "topic_id": "rotation-01-urgent",
+  "service": "urgent",
+  "editorial_date": "2026-12-28",
+  "slot": 0,
+  "video_file": "rotation-01-urgent-20261228-s0.mp4",
+  "duration_seconds": 30.0,
+  "width": 720,
+  "height": 1280,
+  "sha256": "4a247984c475c55ec1b8f2178b91a184b01fb4c88374026cf564295d80bcfdb5",
+  "voice": {
+    "present": true,
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/linkedin-20261031/13urgent-linkedin-avec-voix.mp4",
+    "source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+    "language": "fr",
+    "clean_voice_evidence": "2026-12-24: existing French narration verified; mono AAC, 49 digital-silence 0.1s windows <= -100dB, active mean -15.4dB",
+    "source_silence_gaps_verified": true,
+    "content_and_tempo_preserved": true,
+    "correlation_to_approved_source_active_speech": 0.96574,
+    "new_voice_generation": false
+  },
+  "music": {
+    "kind": "owner_approved_MAZIK_existing_track",
+    "artist": "MAZIK",
+    "track_id": "man-hide-40",
+    "track": "The Man I Hide",
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/mazik/the-man-i-hide.mp4",
+    "source_sha256": "77f102b999d8e7c9f3ebbdd01c3fb783952180be222ca3df1b0bda1b329c8d71",
+    "excerpt_start_seconds": 40,
+    "only_music_source": true,
+    "ducked_under_speech": true,
+    "paid_music": false,
+    "verified_trend": false
+  },
+  "mazik_mix": {
+    "speech_active_rms_db": -17.63,
+    "music_under_speech_rms_db": -28.49,
+    "music_in_gaps_rms_db": -19.53,
+    "peak_db": -4.27,
+    "active_voice_mix_correlation": 0.96118,
+    "digital_silence_windows_100ms": 50,
+    "source_audio_only_verified": true
+  },
+  "audio_metrics": {
+    "mean_db": -16.8,
+    "peak_db": -1.8,
+    "correlation_to_expected_mix": 0.99834
+  },
+  "visual_style": 0,
+  "business_diagrams": [
+    "boxes",
+    "steps"
+  ],
+  "animated_business_panels": true,
+  "palette": 0,
+  "cta_url": "https://13urgent.fr/deposer.html",
+  "client_data": false,
+  "ai_disclosure_required": true,
+  "publication_status": "not_published",
+  "limitations": [
+    "Prepared editorial rotation, not autonomous live trend research.",
+    "Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook."
+  ]
+}
