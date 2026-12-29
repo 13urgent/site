@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "topic_id": "rotation-10-chronoss",
+  "service": "chronoss",
+  "editorial_date": "2027-01-01",
+  "slot": 1,
+  "video_file": "rotation-10-chronoss-20270101-s1.mp4",
+  "duration_seconds": 24.0,
+  "width": 720,
+  "height": 1280,
+  "sha256": "222be69da15d74d7d625e446f959552d8584479eb162547d44386b0255e9df80",
+  "voice": {
+    "present": true,
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4",
+    "source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+    "language": "fr",
+    "clean_voice_evidence": "2026-12-24: existing French narration verified; mono AAC, 57 digital-silence 0.1s windows <= -100dB, active mean -16.3dB",
+    "source_silence_gaps_verified": true,
+    "content_and_tempo_preserved": true,
+    "correlation_to_approved_source_active_speech": 0.95833,
+    "new_voice_generation": false
+  },
+  "music": {
+    "kind": "owner_approved_MAZIK_existing_track",
+    "artist": "MAZIK",
+    "track_id": "man-hide-40",
+    "track": "The Man I Hide",
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/mazik/the-man-i-hide.mp4",
+    "source_sha256": "77f102b999d8e7c9f3ebbdd01c3fb783952180be222ca3df1b0bda1b329c8d71",
+    "excerpt_start_seconds": 40,
+    "only_music_source": true,
+    "ducked_under_speech": true,
+    "paid_music": false,
+    "verified_trend": false
+  },
+  "mazik_mix": {
+    "speech_active_rms_db": -18.54,
+    "music_under_speech_rms_db": -28.84,
+    "music_in_gaps_rms_db": -18.38,
+    "peak_db": -3.68,
+    "active_voice_mix_correlation": 0.95635,
+    "digital_silence_windows_100ms": 57,
+    "source_audio_only_verified": true
+  },
+  "audio_metrics": {
+    "mean_db": -16.7,
+    "peak_db": -2.0,
+    "correlation_to_expected_mix": 0.99795
+  },
+  "visual_style": 1,
+  "business_diagrams": [
+    "boxes",
+    "steps"
+  ],
+  "animated_business_panels": true,
+  "palette": 0,
+  "cta_url": "https://13urgent.fr/demander-un-devis.html?service=moving",
+  "client_data": false,
+  "ai_disclosure_required": true,
+  "publication_status": "not_published",
+  "limitations": [
+    "Prepared editorial rotation, not autonomous live trend research.",
+    "Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook."
+  ]
+}
