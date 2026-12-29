@@ -1014,6 +1014,13 @@
         "received_at": "2026-12-21T10:48:01+00:00",
         "task_archive_saved": true,
         "checked_at": "2026-12-21T17:38:35.418495+00:00"
+      },
+      "2e8c0aca2dc0ee6cda0c7ffb5cde73ffb9d8cfd3b8e6cc738755186fc402507f": {
+        "inquiry_kind": "linked_followup",
+        "workflow_status": "followup_needs_review",
+        "received_at": "2026-12-29T07:46:42+00:00",
+        "task_archive_saved": true,
+        "checked_at": "2026-12-29T16:15:48.084211+00:00"
       }
     },
     "direction-prospection-20261126-pdf-v1": {
