@@ -923,9 +923,11 @@
       },
       "direction-relance-29aabe6bbe58e205f07be3717e23423c95fce10085cdaec024f946cf502b780b": {
         "fingerprint": "061139b2ff7fc58335585b6b5b8760b99f48eb3025224415138458ef3e3b472a",
-        "status": "accepted_archive_pending",
+        "status": "accepted_and_archived",
         "message_date": "Wed, 30 Dec 2026 16:00:42 +0000",
-        "created_at": "2026-12-30T16:00:44.373081+00:00"
+        "created_at": "2026-12-30T16:00:44.373081+00:00",
+        "archived_in_sent": true,
+        "updated_at": "2026-12-30T16:00:50.244698+00:00"
       }
     },
     "acquisition-20261110-nouveaux-expediteurs-v1": {
