@@ -242,4 +242,47 @@ class MazikGateTests(unittest.TestCase):
                 rr.render(self.topic(date(2026,12,28),0),date(2026,12,28),0,Path(tmp))
 
 
+    def test_new_rotation_preserves_history_and_cycles_eligible_titles(self):
+        from datetime import timedelta
+        effective=date.fromisoformat(self.manifest['rotation_effective_from'])
+        self.assertEqual(self.manifest['rotation'],['man-hide-40'])
+        for day in (date(2026,12,28),date(2026,12,31),date(2027,1,1),effective-timedelta(days=1)):
+            for slot in (0,1):
+                self.assertEqual(self.ma.spec_for(self.manifest,day,slot,self.topic(day,slot))['track_id'],'man-hide-40')
+        keys=[]
+        for i in range(16):
+            day=effective+timedelta(days=i//2);slot=i%2
+            plan=self.ma.spec_for(self.manifest,day,slot,self.topic(day,slot))
+            keys.append(plan['track_id'])
+            self.assertNotIn('After the Headlights',plan['track']['title'])
+            if plan['track_id']=='man-hide-40':
+                self.assertIsNone(plan['premix'])
+            else:
+                self.assertEqual(plan['premix']['voice_source_sha256'],plan['voice']['sha256'])
+                self.assertTrue(plan['premix']['path'].startswith('videos/mazik-ad-mixes/'))
+                self.assertEqual(set(plan['track']['service_mixes']),set(self.ma.NARRATION_PATHS))
+                self.assertNotIn('path',plan['track'])
+        self.assertEqual(len(set(keys[:8])),8)
+        self.assertEqual(keys[:8],keys[8:])
+
+    def test_premixes_reject_tampering_or_missing_sources(self):
+        data=copy.deepcopy(self.manifest)
+        day=date.fromisoformat(data['rotation_effective_from']);topic=self.topic(day,0)
+        plan=self.ma.spec_for(data,day,0,topic);key=plan['track_id'];service=plan['service']
+        self.assertIsNotNone(plan['premix'])
+        variants=[('voice_source_sha256','1'*64,'mix_voice_identity_invalid'),
+                  ('source_voice_correlation',.5,'mix_proof_invalid'),
+                  ('path','videos/mazik/standalone.mp4','mix_path_invalid')]
+        for field,value,error in variants:
+            modified=copy.deepcopy(data);modified['tracks'][key]['service_mixes'][service][field]=value
+            with self.assertRaisesRegex(self.ma.AudioError,error):
+                self.ma.spec_for(modified,day,0,topic)
+        modified=copy.deepcopy(data);modified['tracks'][key]['service_mixes'].pop(service)
+        with self.assertRaisesRegex(self.ma.AudioError,'mix_service_mapping_invalid'):
+            self.ma.spec_for(modified,day,0,topic)
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(self.ma.AudioError,'asset_integrity_failed'):
+                self.ma.verified_inputs(tmp,plan)
+
+
 if __name__=='__main__':unittest.main()

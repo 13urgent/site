@@ -48,3 +48,11 @@ python marketing/pipeline.py --mode preview --date 2026-11-07
 ```
 
 Le mode preview ne contacte pas Buffer. FFmpeg et les fontes DejaVu sont nécessaires pour la vidéo. Le mode probe consulte les comptes sans mutation. Aucun secret ne doit être copié dans la conversation, un fichier du dépôt ou un journal.
+
+## Rotation MAZIK activée pour les nouveaux créneaux à partir du 3 janvier 2027
+
+Les créneaux antérieurs conservent leur référence musicale et leurs identifiants existants. La seconde rotation du manifeste sélectionne **huit morceaux MAZIK** selon la date et le créneau, deux par jour, avec un cycle de quatre jours. Ce n'est pas une nouvelle campagne, un changement de cadence ni une reprogrammation. Le titre *After the Headlights* (créé avant Pro, droits commerciaux à confirmer) n'est pas utilisé.
+
+Sept nouveaux titres ont été traités à partir des masters MP3 déjà présents sur l'ordinateur du propriétaire. Pour chaque titre et service, un **spot publicitaire complet** avec l'ancienne voix française, la vidéo du service et la musique abaissée sous la parole a été préparé et vérifié. Aucun MP3 original, extrait de musique seul, synthèse vocale ou clé supplémentaire n'est publié. Le workflow récupère uniquement la bande mixée du spot correspondant, vérifie son empreinte et son lien au master de voix, puis produit la présentation habituelle. Le titre The Man I Hide conserve sa référence déjà approuvée.
+
+L'empreinte du master local, les preuves du mix et les empreintes des spots sont dans le manifeste. La production refuse une source absente, modifiée, non autorisée, associée à une autre voix, ou une preuve de mix insuffisante. Les rendus sont revérifiés pour préserver la voix et le mix. Le mode preview vérifie et rend localement sans envoyer de publications, et le mode probe ne crée aucun post. Les publications déjà programmées continuent inchangées.

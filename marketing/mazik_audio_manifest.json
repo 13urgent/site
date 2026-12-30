@@ -10,6 +10,412 @@
       "source_duration_seconds": 174.01,
       "excerpt_start_seconds": 40,
       "owner_authorization": "2026-12-24: approved existing track for future advertisements; no standalone track upload"
+    },
+    "demons-radio-40": {
+      "artist": "MAZIK",
+      "title": "Dancing With My Demons (Original Radio Version)",
+      "sha256": "bbac859d198a95729250214f3578f608bd91cc6c83e00b23904a502d75dc245d",
+      "source_duration_seconds": 210.8,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/demons-radio-40-urgent.mp4",
+          "sha256": "5b2146158a64d0bae02baf6a594daf66e2f93966197e711389d6244268154b2c",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.5,
+            "music_in_gaps_rms_db": -19.23,
+            "peak_db": -2.18,
+            "active_voice_mix_correlation": 0.96147,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.961738
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/demons-radio-40-mon_exploit.mp4",
+          "sha256": "8d66ba858ab7a87787debdda9134fc669931c716f2772eb54fa4bcbe35fdf7b2",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -27.89,
+            "music_in_gaps_rms_db": -18.14,
+            "peak_db": -3.24,
+            "active_voice_mix_correlation": 0.955668,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.955602
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/demons-radio-40-chronoss.mp4",
+          "sha256": "74815f5974bd41b4d04212db6e1cc1e2ab9ce55e3fe6ec40c8e4fe40a2bb880d",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.7,
+            "music_in_gaps_rms_db": -18.85,
+            "peak_db": -3.39,
+            "active_voice_mix_correlation": 0.955068,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.954978
+        }
+      }
+    },
+    "one-more-mile-40": {
+      "artist": "MAZIK",
+      "title": "One More Mile",
+      "sha256": "207d94fa5a9f1b01d3446013a53b2fa296c1dde65642d7c091e60d9c64f1ebff",
+      "source_duration_seconds": 233.04,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/one-more-mile-40-urgent.mp4",
+          "sha256": "b4ef418966bc056b2ff78c40d2064e6ff336bed13b16ed14c10500bd22277359",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.64,
+            "music_in_gaps_rms_db": -19.27,
+            "peak_db": -3,
+            "active_voice_mix_correlation": 0.962605,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.962855
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/one-more-mile-40-mon_exploit.mp4",
+          "sha256": "1c0bd92ff813f03f277c5ddd76ed31c8be6abdc2fbeebbb81cfd32c6f348836e",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -27.86,
+            "music_in_gaps_rms_db": -18.43,
+            "peak_db": -2.13,
+            "active_voice_mix_correlation": 0.954851,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.955139
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/one-more-mile-40-chronoss.mp4",
+          "sha256": "ce66b827ea81916058a3507ce57cabc862d3976cf05686239a9984c40dd2fb1a",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.71,
+            "music_in_gaps_rms_db": -18.7,
+            "peak_db": -2.74,
+            "active_voice_mix_correlation": 0.955129,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.955109
+        }
+      }
+    },
+    "heaven-can-wait-40": {
+      "artist": "MAZIK",
+      "title": "Heaven Can Wait",
+      "sha256": "2152fedf4aea457de06a4212b9fba576552f0d519f203679ce8e3a9640ab0a6d",
+      "source_duration_seconds": 195.6,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/heaven-can-wait-40-urgent.mp4",
+          "sha256": "9b55ea7feca29b11ec023980d0b870b4af107b1ed6c53a51ba7c6cc1d873c93a",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.53,
+            "music_in_gaps_rms_db": -19.29,
+            "peak_db": -1.07,
+            "active_voice_mix_correlation": 0.961553,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.96195
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/heaven-can-wait-40-mon_exploit.mp4",
+          "sha256": "d6826e50211a7e4500d6ad3694f6b67f3e015b956e6abb24a4e43da0ebf87cc9",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -29,
+            "music_in_gaps_rms_db": -18.04,
+            "peak_db": -1.25,
+            "active_voice_mix_correlation": 0.964872,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.965169
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/heaven-can-wait-40-chronoss.mp4",
+          "sha256": "22663b055724cf7698719958936d48fe5b9007924dbe963f57f3f45871565dc2",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.66,
+            "music_under_speech_rms_db": -28.55,
+            "music_in_gaps_rms_db": -19.03,
+            "peak_db": -1,
+            "active_voice_mix_correlation": 0.95218,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.952953
+        }
+      }
+    },
+    "letters-to-my-son-40": {
+      "artist": "MAZIK",
+      "title": "Letters to My Son",
+      "sha256": "80be8a7d5fa32c2346f52e3fbfec3545b0f84d1edb7c3adee5cc5d1a4e7c2688",
+      "source_duration_seconds": 216,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/letters-to-my-son-40-urgent.mp4",
+          "sha256": "b7e3748c1968b9f211f3bd62d5d1ab99ccb580ec6fb4774ac68baf87d83ef5c8",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.64,
+            "music_in_gaps_rms_db": -19.27,
+            "peak_db": -2.33,
+            "active_voice_mix_correlation": 0.962689,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.963185
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/letters-to-my-son-40-mon_exploit.mp4",
+          "sha256": "d8cead1b1b3670dac695b9d2308b8a4d3aae69aad7a5bfbfbcfc126b4c52b0ef",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -27.93,
+            "music_in_gaps_rms_db": -18.52,
+            "peak_db": -2.15,
+            "active_voice_mix_correlation": 0.95583,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.955849
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/letters-to-my-son-40-chronoss.mp4",
+          "sha256": "f7fcc650293dc4e9bccd62770b41932cc8fb219fc529942fc40ca5c7156434a0",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.25,
+            "music_in_gaps_rms_db": -19.32,
+            "peak_db": -2.26,
+            "active_voice_mix_correlation": 0.95058,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.950893
+        }
+      }
+    },
+    "leave-a-light-on-40": {
+      "artist": "MAZIK",
+      "title": "Leave a Light On",
+      "sha256": "66e142fac29ef8c5eea1970182d9fa07946dc3acd0d99a27f916e6ce181ac88f",
+      "source_duration_seconds": 219.96,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/leave-a-light-on-40-urgent.mp4",
+          "sha256": "9d479330e9af391a5b681aa4d1600af7b7047d885ba96865396faafd24330428",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.4,
+            "music_in_gaps_rms_db": -19.57,
+            "peak_db": -2.44,
+            "active_voice_mix_correlation": 0.960615,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.960995
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/leave-a-light-on-40-mon_exploit.mp4",
+          "sha256": "a438c2f4d5c44c06d964a778763e83b3d648fa1253fe742793dd8b4d6d1a7fed",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -30.31,
+            "music_in_gaps_rms_db": -17.59,
+            "peak_db": -1.18,
+            "active_voice_mix_correlation": 0.973635,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.973767
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/leave-a-light-on-40-chronoss.mp4",
+          "sha256": "6c3914621fdaabef09a76d2dbc5ea5e35ce17bd57236322aa26c202140eda0fe",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.15,
+            "music_in_gaps_rms_db": -19.75,
+            "peak_db": -2.12,
+            "active_voice_mix_correlation": 0.949587,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.949503
+        }
+      }
+    },
+    "demons-remix-40": {
+      "artist": "MAZIK",
+      "title": "Dancing With My Demons (Remix)",
+      "sha256": "52f82e4a73b940abae792388aec4cf8e8801f43ad683903d460c821143c9244c",
+      "source_duration_seconds": 196.8,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/demons-remix-40-urgent.mp4",
+          "sha256": "30434b48448c539ccd628485f21b2cdc8ccd9034d6b1719923efabc2f748ec76",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.76,
+            "music_in_gaps_rms_db": -19.09,
+            "peak_db": -2.68,
+            "active_voice_mix_correlation": 0.963476,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.963906
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/demons-remix-40-mon_exploit.mp4",
+          "sha256": "e158cca1e7f4b87dc590b20d54b02ae8ddb3376d882fe51a3206a3c8dd7e4cd0",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -27.82,
+            "music_in_gaps_rms_db": -18.58,
+            "peak_db": -2.37,
+            "active_voice_mix_correlation": 0.954505,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.95473
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/demons-remix-40-chronoss.mp4",
+          "sha256": "2fb22532f8729dae40a305ea6c6c7b6679054cdacffdeec0b922ca47a3439b53",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.92,
+            "music_in_gaps_rms_db": -18.81,
+            "peak_db": -3.36,
+            "active_voice_mix_correlation": 0.957145,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.957199
+        }
+      }
+    },
+    "nobody-knows-40": {
+      "artist": "MAZIK",
+      "title": "Nobody Knows",
+      "sha256": "8c6e0a68bd7e14ff372dbb3fa80b697675e267af1cbfb0b0af69641f3ac4de70",
+      "source_duration_seconds": 204,
+      "excerpt_start_seconds": 40,
+      "owner_authorization": "2026-12-30: owner requested rotation of eligible MAZIK soundtrack titles; post-Pro album local master only, mixed advertisement sources",
+      "service_mixes": {
+        "urgent": {
+          "path": "videos/mazik-ad-mixes/nobody-knows-40-urgent.mp4",
+          "sha256": "d6ed3aa67a6906ef665ccae9fd6c3498731b113333a62f4cf0e8b0bf9460c494",
+          "duration_seconds": 30,
+          "voice_source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+          "metrics": {
+            "speech_active_rms_db": -17.63,
+            "music_under_speech_rms_db": -28.78,
+            "music_in_gaps_rms_db": -18.88,
+            "peak_db": -2.48,
+            "active_voice_mix_correlation": 0.963792,
+            "digital_silence_windows_100ms": 50,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.964119
+        },
+        "mon_exploit": {
+          "path": "videos/mazik-ad-mixes/nobody-knows-40-mon_exploit.mp4",
+          "sha256": "22fa791efb74163c314bb046537edb985c962b2a108cb833af332c1e785f218c",
+          "duration_seconds": 20,
+          "voice_source_sha256": "f895acc26c8c1db266fce29be33655193b121cfee2d4d74399c288817a8ec50f",
+          "metrics": {
+            "speech_active_rms_db": -17.7,
+            "music_under_speech_rms_db": -28.06,
+            "music_in_gaps_rms_db": -18.36,
+            "peak_db": -1.69,
+            "active_voice_mix_correlation": 0.957006,
+            "digital_silence_windows_100ms": 120,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.957102
+        },
+        "chronoss": {
+          "path": "videos/mazik-ad-mixes/nobody-knows-40-chronoss.mp4",
+          "sha256": "1ec81e672359fbda528a7b9ebae934fb38a8a53178c062929935d4b18fe97382",
+          "duration_seconds": 24,
+          "voice_source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+          "metrics": {
+            "speech_active_rms_db": -18.54,
+            "music_under_speech_rms_db": -28.94,
+            "music_in_gaps_rms_db": -18.32,
+            "peak_db": -2.11,
+            "active_voice_mix_correlation": 0.957353,
+            "digital_silence_windows_100ms": 57,
+            "source_audio_only_verified": true
+          },
+          "source_voice_correlation": 0.957477
+        }
+      }
     }
   },
   "rotation": [
@@ -46,5 +452,16 @@
       "owner_approval": "2026-12-24: approved private Mon Exploit preview",
       "track_id": "man-hide-40"
     }
-  }
+  },
+  "rotation_effective_from": "2027-01-03",
+  "rotation_next": [
+    "demons-radio-40",
+    "one-more-mile-40",
+    "leave-a-light-on-40",
+    "heaven-can-wait-40",
+    "man-hide-40",
+    "letters-to-my-son-40",
+    "nobody-knows-40",
+    "demons-remix-40"
+  ]
 }

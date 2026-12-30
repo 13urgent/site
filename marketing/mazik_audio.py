@@ -70,12 +70,20 @@ def spec_for(manifest,day,slot,topic):
     if day<cutover(manifest) or slot not in (0,1):raise AudioError('mazik_new_render_before_cutover')
     service=topic.get('service')
     if service not in NARRATION_PATHS:raise AudioError('mazik_narration_service_invalid')
-    rotation=manifest['rotation']
+    rotation=manifest['rotation'];start=cutover(manifest)
+    if 'rotation_effective_from' in manifest or 'rotation_next' in manifest:
+        try:effective=date.fromisoformat(manifest['rotation_effective_from'])
+        except (KeyError,TypeError,ValueError):raise AudioError('mazik_rotation_effective_date_invalid') from None
+        if effective<=start or not isinstance(manifest.get('rotation_next'),list) or not manifest['rotation_next']:
+            raise AudioError('mazik_rotation_effective_date_invalid')
+        if day>=effective:rotation=manifest['rotation_next'];start=effective
     if not isinstance(rotation,list) or not rotation:raise AudioError('mazik_rotation_empty')
-    key=rotation[((day-cutover(manifest)).days*2+slot)%len(rotation)]
+    key=rotation[((day-start).days*2+slot)%len(rotation)]
     track=manifest['tracks'].get(key)
     voice=manifest['narration'].get(service)
-    if not isinstance(track,dict) or track.get('artist')!='MAZIK' or not track.get('title') or not track.get('owner_authorization') or not valid_path(track.get('path')).startswith('videos/mazik/'):
+    if not isinstance(track,dict) or track.get('artist')!='MAZIK' or not track.get('title') or not track.get('owner_authorization'):
+        raise AudioError('mazik_track_not_authorized')
+    if 'service_mixes' not in track and not valid_path(track.get('path')).startswith('videos/mazik/'):
         raise AudioError('mazik_track_not_authorized')
     validate_sha(track.get('sha256'))
     if type(track.get('source_duration_seconds')) not in (int,float) or type(track.get('excerpt_start_seconds')) not in (int,float) or not 0<=track['excerpt_start_seconds']<track['source_duration_seconds']<=3600:
@@ -84,21 +92,59 @@ def spec_for(manifest,day,slot,topic):
         raise AudioError('mazik_clean_french_narration_required')
     validate_sha(voice.get('sha256'))
     if voice['sha256']==track['sha256']:raise AudioError('mazik_voice_track_conflict')
+    premix=None
+    if 'service_mixes' in track:
+        # The public asset is a complete French service advert, never an unaccompanied
+        # master. Processed from the owner's actual locally downloaded album.
+        mixes=track['service_mixes']
+        if not isinstance(mixes,dict) or set(mixes)!=set(NARRATION_PATHS) or 'path' in track:
+            raise AudioError('mazik_mix_service_mapping_invalid')
+        premix=mixes[service]
+        if not isinstance(premix,dict) or not valid_path(premix.get('path')).startswith('videos/mazik-ad-mixes/'):
+            raise AudioError('mazik_mix_path_invalid')
+        validate_sha(premix.get('sha256'))
+        if premix.get('voice_source_sha256')!=voice['sha256'] or premix['sha256'] in (voice['sha256'],track['sha256']):
+            raise AudioError('mazik_mix_voice_identity_invalid')
+        metrics=premix.get('metrics',{})
+        if not isinstance(metrics,dict) or metrics.get('source_audio_only_verified') is not True:
+            raise AudioError('mazik_mix_proof_missing')
+        try:
+            if (not 5<=premix['duration_seconds']<=30.05 or premix['source_voice_correlation']<.90 or
+                metrics['active_voice_mix_correlation']<.90 or metrics['digital_silence_windows_100ms']<3 or
+                metrics['speech_active_rms_db']-metrics['music_under_speech_rms_db']<8 or
+                metrics['peak_db']>-.9):raise AudioError('mazik_mix_proof_invalid')
+        except (KeyError,TypeError):raise AudioError('mazik_mix_proof_invalid') from None
     preseed=manifest['preseed'].get(f'{day.isoformat()}/s{slot}')
     if preseed:
         if preseed.get('topic_id')!=topic.get('id') or preseed.get('track_id')!=key or not preseed.get('owner_approval'):
             raise AudioError('mazik_preseed_not_approved')
         validate_sha(preseed.get('sha256'));validate_sha(preseed.get('manifest_sha256'))
-    return {'track_id':key,'track':track,'voice':voice,'preseed':preseed,'service':service,'topic_id':topic.get('id'),'date':day.isoformat(),'slot':slot}
+    return {'track_id':key,'track':track,'voice':voice,'preseed':preseed,'premix':premix,'service':service,'topic_id':topic.get('id'),'date':day.isoformat(),'slot':slot}
 
 def verified_inputs(media,plan):
-    vp=local_asset(media,plan['voice']);mp=local_asset(media,plan['track'])
-    vd,va=inspect(vp);md,_=inspect(mp)
+    vp=local_asset(media,plan['voice'])
+    premix=plan.get('premix')
+    mp=local_asset(media,premix or plan['track'])
+    vd,va=inspect(vp);md,ma=inspect(mp)
     if not 5<=vd<=30.05 or va.get('channels')!=1:
         raise AudioError('mazik_clean_voice_format_invalid')
-    if abs(md-plan['track']['source_duration_seconds'])>0.15 or md-plan['track']['excerpt_start_seconds']<vd:
+    if premix:
+        if abs(md-vd)>.15 or abs(md-premix['duration_seconds'])>.15 or ma.get('channels')!=2:
+            raise AudioError('mazik_mix_duration_or_channels_invalid')
+        if plan['track']['source_duration_seconds']-plan['track']['excerpt_start_seconds']<vd:
+            raise AudioError('mazik_excerpt_too_short')
+    elif abs(md-plan['track']['source_duration_seconds'])>0.15 or md-plan['track']['excerpt_start_seconds']<vd:
         raise AudioError('mazik_excerpt_too_short')
     return vp,mp,vd
+
+def prepare_mix(plan,vp,mp,duration,target):
+    # For verified complete advertisement references, take the already-ducked
+    # soundtrack without remixing/generating/retrieving any unaccompanied song.
+    if plan.get('premix'):
+        subprocess.run(['ffmpeg','-v','error','-y','-i',str(mp),'-map','0:a:0','-vn',
+                        '-t',str(duration),'-ar',str(SAMPLE_RATE),'-ac','2','-c:a','pcm_s16le',str(target)],check=True)
+        return plan['premix']['metrics'].copy()
+    return mix_existing(vp,mp,duration,plan['track']['excerpt_start_seconds'],target)
 
 def rms(values):
     return math.sqrt(sum(x*x for x in values)/max(1,len(values)))
@@ -184,6 +230,9 @@ def verify_existing(target,manifest_path,plan):
             raise AudioError('mazik_preseed_hash_mismatch')
     else:
         metrics=m.get('mazik_mix',{});verified=m.get('audio_metrics',{})
+        if plan.get('premix') and (music.get('premixed_ad_source_sha256')!=plan['premix']['sha256'] or
+                music.get('source_url')!=PUBLIC_ROOT+plan['premix']['path'] or metrics!=plan['premix']['metrics']):
+            raise AudioError('mazik_premixed_ad_proof_invalid')
         if (music.get('kind')!='owner_approved_MAZIK_existing_track' or music.get('source_sha256')!=plan['track']['sha256'] or
             music.get('track_id')!=plan['track_id'] or music.get('only_music_source') is not True or
             voice.get('source_silence_gaps_verified') is not True or voice.get('correlation_to_approved_source_active_speech',0)<.85 or metrics.get('source_audio_only_verified') is not True or
