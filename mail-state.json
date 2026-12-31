@@ -2427,8 +2427,10 @@
         "recipient_fingerprint": "6e406e02489b916768ddf1aaabc34aad9075a4b66fffa5cc4e4f4326195f528d",
         "followup_allowed": true,
         "followup_due_at": "2026-12-21T09:38:00.294765+00:00",
-        "followup_count": 0,
-        "service_category": "mon_exploit"
+        "followup_count": 1,
+        "service_category": "mon_exploit",
+        "followup_state": "intent",
+        "followup_attempted_at": "2026-12-31T16:19:48.296758+00:00"
       }
     },
     "commercial-national-20261214-lot3-v1": {
