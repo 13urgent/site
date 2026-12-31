@@ -1059,7 +1059,7 @@
       },
       "direction-relance-4273ec1314da56c50cc6536e53687fd06b4ebdd9bd365097fcce02430c46bc40": {
         "fingerprint": "ba92a222c431029e2c676d4f7d6c2874973a19f8aa4c0f2da85e12d3d3e996e2",
-        "status": "intent",
+        "status": "accepted_archive_pending",
         "message_date": "Thu, 31 Dec 2026 16:21:22 +0000",
         "created_at": "2026-12-31T16:21:25.028467+00:00"
       }
