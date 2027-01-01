@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "topic_id": "rotation-15-chronoss",
+  "service": "chronoss",
+  "editorial_date": "2027-01-04",
+  "slot": 0,
+  "video_file": "rotation-15-chronoss-20270104-s0.mp4",
+  "duration_seconds": 24.0,
+  "width": 720,
+  "height": 1280,
+  "sha256": "9cc2ce209030b1a08f7f1f27bf6be2b7de4ac2810d79252c78c105366fc72c0b",
+  "voice": {
+    "present": true,
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4",
+    "source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+    "language": "fr",
+    "clean_voice_evidence": "2026-12-24: existing French narration verified; mono AAC, 57 digital-silence 0.1s windows <= -100dB, active mean -16.3dB",
+    "source_silence_gaps_verified": true,
+    "content_and_tempo_preserved": true,
+    "correlation_to_approved_source_active_speech": 0.95669,
+    "new_voice_generation": false
+  },
+  "music": {
+    "kind": "owner_approved_MAZIK_existing_track",
+    "artist": "MAZIK",
+    "track_id": "leave-a-light-on-40",
+    "track": "Leave a Light On",
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/mazik-ad-mixes/leave-a-light-on-40-chronoss.mp4",
+    "source_sha256": "66e142fac29ef8c5eea1970182d9fa07946dc3acd0d99a27f916e6ce181ac88f",
+    "excerpt_start_seconds": 40,
+    "only_music_source": true,
+    "ducked_under_speech": true,
+    "paid_music": false,
+    "verified_trend": false,
+    "premixed_ad_source_sha256": "6c3914621fdaabef09a76d2dbc5ea5e35ce17bd57236322aa26c202140eda0fe"
+  },
+  "mazik_mix": {
+    "speech_active_rms_db": -18.54,
+    "music_under_speech_rms_db": -28.15,
+    "music_in_gaps_rms_db": -19.75,
+    "peak_db": -2.12,
+    "active_voice_mix_correlation": 0.949587,
+    "digital_silence_windows_100ms": 57,
+    "source_audio_only_verified": true
+  },
+  "audio_metrics": {
+    "mean_db": -16.9,
+    "peak_db": -1.1,
+    "correlation_to_expected_mix": 0.99779
+  },
+  "visual_style": 2,
+  "business_diagrams": [
+    "stairs",
+    "steps"
+  ],
+  "animated_business_panels": true,
+  "palette": 3,
+  "cta_url": "https://13urgent.fr/demander-un-devis.html",
+  "client_data": false,
+  "ai_disclosure_required": true,
+  "publication_status": "not_published",
+  "limitations": [
+    "Prepared editorial rotation, not autonomous live trend research.",
+    "Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook."
+  ]
+}

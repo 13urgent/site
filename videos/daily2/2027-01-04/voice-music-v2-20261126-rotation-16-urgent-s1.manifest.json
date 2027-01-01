@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "topic_id": "rotation-16-urgent",
+  "service": "urgent",
+  "editorial_date": "2027-01-04",
+  "slot": 1,
+  "video_file": "rotation-16-urgent-20270104-s1.mp4",
+  "duration_seconds": 30.0,
+  "width": 720,
+  "height": 1280,
+  "sha256": "b674d6312674eac02a8b2b609e8366211fb7214f30e3819caad7b4be879f97ca",
+  "voice": {
+    "present": true,
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/linkedin-20261031/13urgent-linkedin-avec-voix.mp4",
+    "source_sha256": "fa2dfb6f25ec9425af210f03ddae50bf6efb2c6c0508aac139f5118b44b5064e",
+    "language": "fr",
+    "clean_voice_evidence": "2026-12-24: existing French narration verified; mono AAC, 49 digital-silence 0.1s windows <= -100dB, active mean -15.4dB",
+    "source_silence_gaps_verified": true,
+    "content_and_tempo_preserved": true,
+    "correlation_to_approved_source_active_speech": 0.96787,
+    "new_voice_generation": false
+  },
+  "music": {
+    "kind": "owner_approved_MAZIK_existing_track",
+    "artist": "MAZIK",
+    "track_id": "heaven-can-wait-40",
+    "track": "Heaven Can Wait",
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/mazik-ad-mixes/heaven-can-wait-40-urgent.mp4",
+    "source_sha256": "2152fedf4aea457de06a4212b9fba576552f0d519f203679ce8e3a9640ab0a6d",
+    "excerpt_start_seconds": 40,
+    "only_music_source": true,
+    "ducked_under_speech": true,
+    "paid_music": false,
+    "verified_trend": false,
+    "premixed_ad_source_sha256": "9b55ea7feca29b11ec023980d0b870b4af107b1ed6c53a51ba7c6cc1d873c93a"
+  },
+  "mazik_mix": {
+    "speech_active_rms_db": -17.63,
+    "music_under_speech_rms_db": -28.53,
+    "music_in_gaps_rms_db": -19.29,
+    "peak_db": -1.07,
+    "active_voice_mix_correlation": 0.961553,
+    "digital_silence_windows_100ms": 50,
+    "source_audio_only_verified": true
+  },
+  "audio_metrics": {
+    "mean_db": -17.0,
+    "peak_db": -0.4,
+    "correlation_to_expected_mix": 0.99576
+  },
+  "visual_style": 3,
+  "business_diagrams": [
+    "boxes",
+    "steps"
+  ],
+  "animated_business_panels": true,
+  "palette": 3,
+  "cta_url": "https://13urgent.fr/deposer.html",
+  "client_data": false,
+  "ai_disclosure_required": true,
+  "publication_status": "not_published",
+  "limitations": [
+    "Prepared editorial rotation, not autonomous live trend research.",
+    "Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook."
+  ]
+}
