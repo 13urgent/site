@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "topic_id": "rotation-18-chronoss",
+  "service": "chronoss",
+  "editorial_date": "2027-01-05",
+  "slot": 1,
+  "video_file": "rotation-18-chronoss-20270105-s1.mp4",
+  "duration_seconds": 24.0,
+  "width": 720,
+  "height": 1280,
+  "sha256": "9c53ba05e0e275f6993260f5318a215cc48324b460ff32889d7e8419c24b8772",
+  "voice": {
+    "present": true,
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/particuliers-20261102/13urgent-particuliers-avec-voix.mp4",
+    "source_sha256": "a8115bdf0fa48d1c02e02546f3ee7209ab6c245709a09e11d9140a542fefb1d7",
+    "language": "fr",
+    "clean_voice_evidence": "2026-12-24: existing French narration verified; mono AAC, 57 digital-silence 0.1s windows <= -100dB, active mean -16.3dB",
+    "source_silence_gaps_verified": true,
+    "content_and_tempo_preserved": true,
+    "correlation_to_approved_source_active_speech": 0.95726,
+    "new_voice_generation": false
+  },
+  "music": {
+    "kind": "owner_approved_MAZIK_existing_track",
+    "artist": "MAZIK",
+    "track_id": "letters-to-my-son-40",
+    "track": "Letters to My Son",
+    "source_url": "https://raw.githubusercontent.com/13urgent/site/gh-pages/videos/mazik-ad-mixes/letters-to-my-son-40-chronoss.mp4",
+    "source_sha256": "80be8a7d5fa32c2346f52e3fbfec3545b0f84d1edb7c3adee5cc5d1a4e7c2688",
+    "excerpt_start_seconds": 40,
+    "only_music_source": true,
+    "ducked_under_speech": true,
+    "paid_music": false,
+    "verified_trend": false,
+    "premixed_ad_source_sha256": "f7fcc650293dc4e9bccd62770b41932cc8fb219fc529942fc40ca5c7156434a0"
+  },
+  "mazik_mix": {
+    "speech_active_rms_db": -18.54,
+    "music_under_speech_rms_db": -28.25,
+    "music_in_gaps_rms_db": -19.32,
+    "peak_db": -2.26,
+    "active_voice_mix_correlation": 0.95058,
+    "digital_silence_windows_100ms": 57,
+    "source_audio_only_verified": true
+  },
+  "audio_metrics": {
+    "mean_db": -16.8,
+    "peak_db": -0.8,
+    "correlation_to_expected_mix": 0.99839
+  },
+  "visual_style": 1,
+  "business_diagrams": [
+    "route",
+    "steps"
+  ],
+  "animated_business_panels": true,
+  "palette": 0,
+  "cta_url": "https://13urgent.fr/demander-un-devis.html",
+  "client_data": false,
+  "ai_disclosure_required": true,
+  "publication_status": "not_published",
+  "limitations": [
+    "Prepared editorial rotation, not autonomous live trend research.",
+    "Voice is a preexisting approved general presentation matched to the service, not newly synthesized per hook."
+  ]
+}
