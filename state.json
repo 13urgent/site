@@ -2328,9 +2328,14 @@
     },
     "daily2-20270105-s0-tiktok": {
       "fingerprint": "6af2b436079dd14ab28b1c8915fd4118fc36c6463bf54f2451aef38b6b7be765",
-      "status": "intent",
+      "status": "scheduled",
       "created_at": "2027-01-02T12:11:01.933102+00:00",
-      "due_at": "2027-01-05T09:00:00Z"
+      "due_at": "2027-01-05T09:00:00.000Z",
+      "provider_status": "scheduled",
+      "scheduling_type": "automatic",
+      "is_ai_generated": true,
+      "buffer_post_fingerprint": "91a7b8136dafa744c6edd0fcbf86edd29e7af0c79743e7f4c12be747c586418a",
+      "updated_at": "2027-01-02T12:11:04.104940+00:00"
     }
   },
   "daily2_edits": {
